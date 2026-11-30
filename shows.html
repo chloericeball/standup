@@ -669,7 +669,9 @@ function buildShowRowHtml(show) {
         : '');
     const metaBits = [escapeHtml(formatShowDate(show.date))];
     if (show.time) metaBits.push(escapeHtml(show.time));
-    metaBits.push('<a href="' + escapeAttr(show.venueUrl) + '" target="_blank" rel="noopener">' + escapeHtml(show.venueName) + '</a>');
+    metaBits.push(show.venueUrl
+        ? '<a href="' + escapeAttr(show.venueUrl) + '" target="_blank" rel="noopener">' + escapeHtml(show.venueName) + '</a>'
+        : escapeHtml(show.venueName));
     const metaHtml = metaBits.join(' &middot; ');
 
     const ticketHtml = show.ticketUrl

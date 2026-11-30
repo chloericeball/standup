@@ -224,18 +224,27 @@
             position: absolute;
             top: calc(100% + 0.5rem);
             left: 0;
-            z-index: 20;
+            z-index: 50;
             min-width: 230px;
             max-height: 70vh;
             overflow-y: auto;
-            background: #141414;
-            border: 1px solid #2a2a2a;
+            background: #202020;
+            border: 1px solid #3d3d3d;
             border-radius: 12px;
             padding: 0.4rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
             display: flex;
             flex-direction: column;
             gap: 0.1rem;
+        }
+
+        .filter-group-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #777;
+            padding: 0.55rem 0.6rem 0.2rem;
         }
 
         .filter-option {
@@ -256,7 +265,7 @@
         }
 
         .filter-option:hover {
-            background: #1f1f1f;
+            background: #2d2d2d;
             color: #fff;
         }
 
@@ -808,26 +817,40 @@ function showLanguages(show) {
 }
 
 // A show can belong to several filters at once (e.g. Funny Women shows are
-// also Taipei shows, or a show can be both Hosting and Chinese).
+// also Taipei shows, or a show can be both Hosting and Chinese). "Others" is
+// just "neither Funny Women nor Hosting" — the plain-show-type bucket.
 function showCategories(show) {
     const cats = [];
-    if (/funny women/i.test(show.name)) cats.push('funny-women');
+    const isFunnyWomen = /funny women/i.test(show.name);
+    if (isFunnyWomen) cats.push('funny-women');
     if (show.hosting) cats.push('hosting');
+    if (!isFunnyWomen && !show.hosting) cats.push('others');
     showLanguages(show).forEach(function(l) { cats.push(l); });
     cats.push(ELSEWHERE_RE.test(show.name + ' ' + show.venueName) ? 'elsewhere' : 'taipei');
     return cats.join(' ');
 }
 
-const FILTER_CATEGORIES = [
-    { key: 'all', label: 'All' },
-    { key: 'funny-women', label: 'Funny Women' },
-    { key: 'hosting', label: 'Hosting' },
-    { key: 'chinese', label: 'Chinese' },
-    { key: 'english', label: 'English' },
-    { key: 'japanese', label: 'Japanese' },
-    { key: 'taipei', label: 'Taipei' },
-    { key: 'elsewhere', label: 'Elsewhere' }
+// Grouped into labeled sections in the dropdown panel; flattened wherever the
+// code just needs every option (counts, active-state, summary labels).
+const FILTER_GROUPS = [
+    { label: 'Language', options: [
+        { key: 'chinese', label: 'Chinese' },
+        { key: 'english', label: 'English' },
+        { key: 'japanese', label: 'Japanese' }
+    ] },
+    { label: 'Show', options: [
+        { key: 'taipei', label: 'Taipei' },
+        { key: 'elsewhere', label: 'Elsewhere' }
+    ] },
+    { label: 'Show Type', options: [
+        { key: 'funny-women', label: 'Funny Women' },
+        { key: 'hosting', label: 'Hosting' },
+        { key: 'others', label: 'Others' }
+    ] }
 ];
+const FILTER_CATEGORIES = [{ key: 'all', label: 'All' }].concat(
+    FILTER_GROUPS.reduce(function(acc, g) { return acc.concat(g.options); }, [])
+);
 // Chips are independent toggles, not a single radio pick: any combination
 // can be active together, and a show must match ALL of them (plus the video
 // toggle) to stay visible. "All" just means "nothing picked" — clicking it
@@ -858,8 +881,13 @@ function buildFilters() {
                 '</svg>' +
             '</button>' +
             '<div class="filter-panel" id="filter-panel" hidden>' +
-                FILTER_CATEGORIES.map(function(c) {
-                    return optionHtml('data-cat="' + c.key + '"', c.label, counts[c.key] || 0);
+                optionHtml('data-cat="all"', 'All', counts.all) +
+                '<div class="filter-option-divider"></div>' +
+                FILTER_GROUPS.map(function(g) {
+                    return '<div class="filter-group-label">' + g.label + '</div>' +
+                        g.options.map(function(o) {
+                            return optionHtml('data-cat="' + o.key + '"', o.label, counts[o.key] || 0);
+                        }).join('');
                 }).join('') +
                 '<div class="filter-option-divider"></div>' +
                 optionHtml('data-video-toggle', 'With video', videoCount) +
@@ -883,6 +911,7 @@ function buildFilters() {
     });
 
     panel.addEventListener('click', function(e) {
+        e.stopPropagation();
         const chip = e.target.closest('.filter-option');
         if (!chip) return;
         if (chip.hasAttribute('data-video-toggle')) {

@@ -750,6 +750,21 @@
   {
     "number": 47,
     "color": "gold",
+    "name": "中文+日本語 Stand-up Comedy Open Mic",
+    "instagram": null,
+    "date": "2026-12-07",
+    "time": "8:30 PM",
+    "venueName": "Riff Bar",
+    "venueUrl": "https://maps.app.goo.gl/woHaK3ZdCdBFkXT97?g_st=ic",
+    "ticketUrl": null,
+    "notes": [
+      "Hosting"
+    ],
+    "video": null
+  },
+  {
+    "number": 48,
+    "color": "coral",
     "name": "Comedy Night",
     "instagram": null,
     "date": "2026-12-11",
@@ -763,8 +778,8 @@
     "video": null
   },
   {
-    "number": 48,
-    "color": "coral",
+    "number": 49,
+    "color": "gold",
     "name": "Roast of Ellery",
     "instagram": null,
     "date": "2026-12-12",
@@ -778,7 +793,22 @@
     "video": null
   },
   {
-    "number": 49,
+    "number": 50,
+    "color": "coral",
+    "name": "中文+English Stand-up Comedy Open Mic",
+    "instagram": null,
+    "date": "2026-12-14",
+    "time": null,
+    "venueName": "Riff Bar",
+    "venueUrl": "https://maps.app.goo.gl/woHaK3ZdCdBFkXT97?g_st=ic",
+    "ticketUrl": null,
+    "notes": [
+      "Hosting"
+    ],
+    "video": null
+  },
+  {
+    "number": 51,
     "color": "gold",
     "name": "Tainan Comedy Live",
     "instagram": null,
@@ -793,7 +823,7 @@
     "video": null
   },
   {
-    "number": 50,
+    "number": 52,
     "color": "coral",
     "name": "Japanese Open Mic",
     "instagram": null,
@@ -808,7 +838,7 @@
     "video": null
   },
   {
-    "number": 51,
+    "number": 53,
     "color": "gold",
     "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
     "instagram": null,
@@ -823,7 +853,7 @@
     "video": null
   },
   {
-    "number": 52,
+    "number": 54,
     "color": "coral",
     "name": "Changhua Comedy Live",
     "instagram": null,

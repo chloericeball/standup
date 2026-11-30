@@ -239,11 +239,18 @@
         }
 
         .filter-panel {
-            /* top/left are set in JS (positionPanel), below the whole filter
-               row rather than just this dropdown's own button, so it can
-               never overlap a sibling pill that wrapped onto a later line —
-               same positioning logic on every screen size, mobile included. */
+            /* top/left are set in JS (positionPanel), directly under this
+               dropdown's own summary. */
             position: absolute;
+            /* Explicit z-index, not just relying on #show-filters's: every
+               .opt-check square (the checkbox UI, including "With video"'s)
+               is itself `position: relative`, which — even with no z-index
+               of its own — puts it at the same stacking tier as any
+               position:absolute element with no z-index. Ties at that tier
+               go to whichever is later in the HTML, and "With video" comes
+               after the dropdowns, so without this its checkbox square and
+               count painted on top of an open panel instead of under it. */
+            z-index: 1;
             /* No max-height/overflow here: these lists are 2-3 items, so
                there's nothing to ever need internal scrolling for, and so
                nothing that could clip an item off. */

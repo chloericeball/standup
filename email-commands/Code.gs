@@ -20,6 +20,14 @@
 
 const LABEL_DONE = 'Website-Update/Processed';
 const LABEL_FAILED = 'Website-Update/Failed';
+const LABEL_RETRYING = 'Website-Update/Retrying';
+
+// A transient failure (Gemini/GitHub rate-limited or briefly down) is
+// retried on the next 10-minute trigger run instead of being given up on
+// immediately. Capped at MAX_RETRY_ATTEMPTS (~2 hours at that interval) so a
+// persistently broken command doesn't retry silently forever.
+const MAX_RETRY_ATTEMPTS = 12;
+const RETRY_COUNTS_PROP = 'RETRY_COUNTS';
 
 // ── Entry point (run on a time-driven trigger) ─────────────────────────────
 
@@ -31,33 +39,76 @@ function processCommandEmails() {
   ensureLabels_();
   const doneLabel = GmailApp.getUserLabelByName(LABEL_DONE);
   const failedLabel = GmailApp.getUserLabelByName(LABEL_FAILED);
+  const retryingLabel = GmailApp.getUserLabelByName(LABEL_RETRYING);
 
   // Already-labeled threads (handled by a previous run) are excluded here, so
   // this doesn't depend on read/unread status at all — opening or starring
-  // the email has no effect on whether it gets (re)processed.
+  // the email has no effect on whether it gets (re)processed. A thread tagged
+  // Retrying is deliberately NOT excluded — it needs to come back up so the
+  // next run can try it again.
   const query = 'to:(' + alias + ') from:(' + trustedSender + ') newer_than:7d ' +
     '-label:' + LABEL_DONE + ' -label:' + LABEL_FAILED;
   const threads = GmailApp.search(query, 0, 20);
 
   threads.forEach(thread => {
     thread.getMessages().forEach(message => {
+      const messageId = message.getId();
       try {
         handleMessage_(message, props);
+        clearRetryCount_(props, messageId);
         message.markRead();
+        thread.removeLabel(retryingLabel);
         thread.addLabel(doneLabel);
       } catch (err) {
+        if (err.retryable) {
+          const attempts = bumpRetryCount_(props, messageId);
+          if (attempts < MAX_RETRY_ATTEMPTS) {
+            thread.addLabel(retryingLabel);
+            return; // leave unlabeled as Done/Failed so the next run retries it
+          }
+        }
+        clearRetryCount_(props, messageId);
         message.markRead();
+        thread.removeLabel(retryingLabel);
         thread.addLabel(failedLabel);
         GmailApp.sendEmail(
           trustedSender,
           'Website update NOT applied',
           'Your command could not be applied, so nothing changed on the site.\n\n' +
-          'Reason: ' + err.message + '\n\n' +
-          '---\nYour message:\n' + message.getPlainBody().slice(0, 1000)
+          'Reason: ' + err.message +
+          (err.retryable ? '\n\n(This looked temporary, so it was retried automatically for about 2 hours before giving up — re-send it to try again.)' : '') +
+          '\n\n---\nYour message:\n' + message.getPlainBody().slice(0, 1000)
         );
       }
     });
   });
+}
+
+function getRetryCounts_(props) {
+  const raw = props.getProperty(RETRY_COUNTS_PROP);
+  return raw ? JSON.parse(raw) : {};
+}
+
+function bumpRetryCount_(props, messageId) {
+  const counts = getRetryCounts_(props);
+  counts[messageId] = (counts[messageId] || 0) + 1;
+  props.setProperty(RETRY_COUNTS_PROP, JSON.stringify(counts));
+  return counts[messageId];
+}
+
+function clearRetryCount_(props, messageId) {
+  const counts = getRetryCounts_(props);
+  if (!(messageId in counts)) return;
+  delete counts[messageId];
+  props.setProperty(RETRY_COUNTS_PROP, JSON.stringify(counts));
+}
+
+// Tags an error as transient (rate limit / server hiccup) so the caller
+// retries on the next trigger run instead of giving up immediately.
+function retryableError_(code, message) {
+  const err = new Error(message);
+  err.retryable = (code === 429 || code >= 500);
+  return err;
 }
 
 function handleMessage_(message, props) {
@@ -270,10 +321,9 @@ function extractCommand_(body, props, shows) {
     muteHttpExceptions: true
   });
 
+  const code = resp.getResponseCode();
+  if (code !== 200) throw retryableError_(code, 'Gemini API error: ' + errorBodyMessage_(resp));
   const data = JSON.parse(resp.getContentText());
-  if (resp.getResponseCode() !== 200) {
-    throw new Error('Gemini API error: ' + (data.error ? data.error.message : resp.getContentText()));
-  }
   const steps = data.steps || [];
   const outputStep = steps.find(s => s.type === 'model_output') || steps[steps.length - 1];
   const textPart = outputStep && (outputStep.content || []).find(c => c.type === 'text');
@@ -299,8 +349,9 @@ function getGithubFile_(props) {
     },
     muteHttpExceptions: true
   });
+  const code = resp.getResponseCode();
+  if (code !== 200) throw retryableError_(code, 'GitHub read failed: ' + errorBodyMessage_(resp));
   const data = JSON.parse(resp.getContentText());
-  if (resp.getResponseCode() !== 200) throw new Error('GitHub read failed: ' + resp.getContentText());
   const content = Utilities.newBlob(Utilities.base64Decode(data.content.replace(/\n/g, ''))).getDataAsString('UTF-8');
   return { sha: data.sha, content };
 }
@@ -326,7 +377,22 @@ function commitGithubFile_(props, newContent, sha, message) {
     }),
     muteHttpExceptions: true
   });
-  if (resp.getResponseCode() !== 200) throw new Error('GitHub commit failed: ' + resp.getContentText());
+  const code = resp.getResponseCode();
+  if (code !== 200) throw retryableError_(code, 'GitHub commit failed: ' + errorBodyMessage_(resp));
+}
+
+// Pulls a human-readable message out of an error response body, whether it's
+// JSON ({error: {message}} or {message}) or a plain-text/HTML error page.
+function errorBodyMessage_(resp) {
+  const text = resp.getContentText();
+  try {
+    const data = JSON.parse(text);
+    if (data && data.error && data.error.message) return data.error.message;
+    if (data && data.message) return data.message;
+  } catch (e) {
+    // Not JSON (e.g. an HTML error page from a transient 5xx) — fall through.
+  }
+  return text.slice(0, 500);
 }
 
 // ── shows.json editing (plain array operations) ────────────────────────────
@@ -554,7 +620,7 @@ function requireProp_(props, key) {
 }
 
 function ensureLabels_() {
-  [LABEL_DONE, LABEL_FAILED].forEach(name => {
+  [LABEL_DONE, LABEL_FAILED, LABEL_RETRYING].forEach(name => {
     if (!GmailApp.getUserLabelByName(name)) GmailApp.createLabel(name);
   });
 }

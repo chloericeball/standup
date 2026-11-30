@@ -195,7 +195,16 @@ new commit on GitHub. Then send a follow-up to remove it:
   are committed together in one commit, and the reply email lists any that
   were skipped (bad match, missing field, couldn't tell which show) so you
   can re-send just those. Nothing is committed only if *none* of them work.
-  A skipped change is not retried automatically — re-send it.
+  A skipped *command* (something wrong with what you wrote) is not retried
+  automatically — re-send it.
+- A *whole email* failing because Gemini or GitHub is briefly rate-limited or
+  down (not because of anything wrong with your command) is retried
+  automatically on the next 10-minute run, for up to about 2 hours, with no
+  action from you and no "not applied" email in the meantime — you'll just
+  see the normal confirmation once it goes through, a bit later than usual.
+  Gmail will show the thread tagged `Website-Update/Retrying` while this is
+  happening. Only if it's still failing after ~2 hours do you get a "NOT
+  applied" email, which says so explicitly — resend it at that point.
 - "Both" / "all" / plurals fan out: "change the venue for both Open Mics" or
   "add a note to all the Funny Women shows" updates each matching show
   separately. You only get asked to clarify when it genuinely can't tell

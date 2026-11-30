@@ -731,6 +731,20 @@
   {
     "number": 43,
     "color": "gold",
+    "name": "日本語OPEN MIC in 代々木 第9回",
+    "instagram": null,
+    "date": "2026-11-13",
+    "time": "8:00 PM - 9:00 PM",
+    "venueName": "アルティカセブン",
+    "venueUrl": "https://maps.app.goo.gl/MkgHkwSF2R63nysw6?g_st=ic",
+    "ticketUrl": null,
+    "notes": [],
+    "video": null,
+    "hosting": false
+  },
+  {
+    "number": 44,
+    "color": "coral",
     "name": "TGIF English Rakugo",
     "instagram": null,
     "date": "2026-11-13",
@@ -746,8 +760,8 @@
     "hosting": false
   },
   {
-    "number": 44,
-    "color": "coral",
+    "number": 45,
+    "color": "gold",
     "name": "中文+日本語 Stand-up Comedy Open Mic",
     "instagram": null,
     "date": "2026-11-16",
@@ -762,8 +776,8 @@
     "hosting": true
   },
   {
-    "number": 45,
-    "color": "gold",
+    "number": 46,
+    "color": "coral",
     "name": "台大盃喜劇比賽",
     "instagram": null,
     "date": "2026-12-01",
@@ -778,8 +792,8 @@
     "hosting": false
   },
   {
-    "number": 46,
-    "color": "coral",
+    "number": 47,
+    "color": "gold",
     "name": "Zenjiro スタンダップコメディショー",
     "instagram": null,
     "date": "2026-12-02",
@@ -794,8 +808,8 @@
     "hosting": false
   },
   {
-    "number": 47,
-    "color": "gold",
+    "number": 48,
+    "color": "coral",
     "name": "中文+日本語 Stand-up Comedy Open Mic",
     "instagram": null,
     "date": "2026-12-07",
@@ -808,8 +822,8 @@
     "hosting": true
   },
   {
-    "number": 48,
-    "color": "coral",
+    "number": 49,
+    "color": "gold",
     "name": "Comedy Night",
     "instagram": null,
     "date": "2026-12-11",
@@ -824,8 +838,8 @@
     "hosting": false
   },
   {
-    "number": 49,
-    "color": "gold",
+    "number": 50,
+    "color": "coral",
     "name": "Roast of Ellery",
     "instagram": null,
     "date": "2026-12-12",
@@ -840,8 +854,8 @@
     "hosting": false
   },
   {
-    "number": 50,
-    "color": "coral",
+    "number": 51,
+    "color": "gold",
     "name": "中文+English Stand-up Comedy Open Mic",
     "instagram": null,
     "date": "2026-12-14",
@@ -854,8 +868,8 @@
     "hosting": true
   },
   {
-    "number": 51,
-    "color": "gold",
+    "number": 52,
+    "color": "coral",
     "name": "Tainan Comedy Live",
     "instagram": null,
     "date": "2027-01-15",
@@ -870,8 +884,8 @@
     "hosting": false
   },
   {
-    "number": 52,
-    "color": "coral",
+    "number": 53,
+    "color": "gold",
     "name": "Japanese Open Mic",
     "instagram": null,
     "date": "2027-01-23",
@@ -884,8 +898,8 @@
     "hosting": true
   },
   {
-    "number": 53,
-    "color": "gold",
+    "number": 54,
+    "color": "coral",
     "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
     "instagram": null,
     "date": "2027-02-13",
@@ -900,8 +914,8 @@
     "hosting": false
   },
   {
-    "number": 54,
-    "color": "coral",
+    "number": 55,
+    "color": "gold",
     "name": "Changhua Comedy Live",
     "instagram": null,
     "date": "2027-02-19",

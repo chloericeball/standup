@@ -820,7 +820,9 @@
     "venueName": "Riff Bar",
     "venueUrl": "https://maps.app.goo.gl/woHaK3ZdCdBFkXT97?g_st=ic",
     "ticketUrl": null,
-    "notes": [],
+    "notes": [
+      "中文 8:30–9:30 PM · 日本語 9:30–10:30 PM"
+    ],
     "video": null,
     "hosting": true
   },
@@ -866,7 +868,9 @@
     "venueName": "Riff Bar",
     "venueUrl": "https://maps.app.goo.gl/woHaK3ZdCdBFkXT97?g_st=ic",
     "ticketUrl": null,
-    "notes": [],
+    "notes": [
+      "中文 8:30–9:30 PM · English 9:30–10:30 PM"
+    ],
     "video": null,
     "hosting": true
   },

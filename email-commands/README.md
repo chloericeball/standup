@@ -115,6 +115,14 @@ column you can tick off yourself.
 The confirmation email repeats back what was recorded so you can double-check
 it, but that line never goes in the GitHub commit message either.
 
+## Monthly reminder
+
+On the 25th of each month, you get an email listing every show on the site
+for *next* month (e.g. the Oct 25 email covers November), asking whether you
+want to send your mailing list something about them. That's all it does —
+it's a nudge with the list already pulled together for you, not an automatic
+send; nothing goes out to your mailing list unless you do it yourself.
+
 ## One-time setup
 
 ### 1. GitHub token
@@ -159,7 +167,8 @@ this script instead.
 5. In the editor toolbar, select the function dropdown → `setup` → **Run**.
    The first run will prompt you to authorize the script (Gmail, Sheets, and
    external requests) — approve it. This creates the Gmail labels, the
-   10-minute trigger, and the private "Standup Pay Tracker" Sheet (its URL is
+   10-minute command trigger, the monthly reminder trigger (25th of each
+   month, see below), and the private "Standup Pay Tracker" Sheet (its URL is
    logged under **Executions** if you want to open it directly).
 6. Select `testConnections` → **Run**. Check **Executions** (left sidebar) —
    it should log a successful GitHub read and a successful Gemini extraction

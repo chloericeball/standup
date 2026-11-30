@@ -632,6 +632,7 @@ function setup() {
   const props = PropertiesService.getScriptProperties();
   ensureLabels_();
   recreateTrigger_();
+  recreateMonthlyReminderTrigger_();
   const paySheet = ensurePaySheet_(props);
   Logger.log('Setup complete. Private pay tracker: %s', paySheet.getUrl());
   Logger.log('Send a test command email, then wait for the trigger (or run processCommandEmails manually).');
@@ -642,6 +643,57 @@ function recreateTrigger_() {
     .filter(t => t.getHandlerFunction() === 'processCommandEmails')
     .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('processCommandEmails').timeBased().everyMinutes(10).create();
+}
+
+function recreateMonthlyReminderTrigger_() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'sendMonthlyReminder')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  // The 25th gives about a week's notice before next month starts.
+  ScriptApp.newTrigger('sendMonthlyReminder').timeBased().onMonthDay(25).atHour(9).create();
+}
+
+/**
+ * Runs monthly (the 25th, see recreateMonthlyReminderTrigger_). Emails you
+ * next month's shows from shows.json and asks whether you want to tell your
+ * mailing list about them — it only ever asks; it never emails the mailing
+ * list itself, since that's a separate, deliberate action on your end.
+ */
+function sendMonthlyReminder() {
+  const props = PropertiesService.getScriptProperties();
+  const trustedSender = requireProp_(props, 'TRUSTED_SENDER');
+
+  const file = getGithubFile_(props);
+  const shows = JSON.parse(file.content);
+
+  const todayStr = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd');
+  const year = parseInt(todayStr.slice(0, 4), 10);
+  const month = parseInt(todayStr.slice(5, 7), 10); // 1-12, this month
+  const next = month === 12 ? { y: year + 1, m: 1 } : { y: year, m: month + 1 };
+  const after = next.m === 12 ? { y: next.y + 1, m: 1 } : { y: next.y, m: next.m + 1 };
+  const pad2 = n => (n < 10 ? '0' + n : '' + n);
+  const monthStart = next.y + '-' + pad2(next.m) + '-01';
+  const monthEndExclusive = after.y + '-' + pad2(after.m) + '-01'; // first day of the month after next
+
+  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'];
+  const monthLabel = monthNames[next.m - 1] + ' ' + next.y;
+
+  const upcoming = shows
+    .filter(s => s.date && s.date >= monthStart && s.date < monthEndExclusive)
+    .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+
+  const list = upcoming.length
+    ? upcoming.map(s => '- ' + s.date + ': ' + s.name + (s.venueName && s.venueName !== 'TBD' ? ' @ ' + s.venueName : '')).join('\n')
+    : '(Nothing listed for ' + monthLabel + ' yet.)';
+
+  GmailApp.sendEmail(
+    trustedSender,
+    monthLabel + ' shows — tell your mailing list?',
+    'Here\'s what\'s on the site for ' + monthLabel + ':\n\n' + list + '\n\n' +
+    'Want to send your mailing list something about these before the month starts?\n\n' +
+    'Live site: https://chloericeball.github.io/standup/shows.html'
+  );
 }
 
 /** Run manually to sanity-check GitHub + Gemini credentials without touching any email. */

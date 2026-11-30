@@ -81,6 +81,7 @@ function handleMessage_(message, props) {
   let working = shows;
   const ops = [];
   const failures = [];
+  const payEntries = [];
   commands.forEach(c => {
     try {
       let result;
@@ -95,6 +96,15 @@ function handleMessage_(message, props) {
       }
       working = result.shows;
       ops.push(result);
+      // Fee is tracked privately (Pay sheet) and never written to shows.json.
+      if (c.fields && c.fields.fee && result.show) {
+        payEntries.push({
+          date: result.show.date,
+          name: result.show.name,
+          venueName: result.show.venueName,
+          fee: c.fields.fee
+        });
+      }
     } catch (err) {
       failures.push({ command: c, message: err.message });
     }
@@ -120,8 +130,15 @@ function handleMessage_(message, props) {
   const newContent = JSON.stringify(working, null, 2) + '\n';
   commitGithubFile_(props, newContent, file.sha, summary);
 
+  // Fee goes to a private Google Sheet, never to the public shows.json/site.
+  if (payEntries.length) recordPay_(props, payEntries);
+
   const skippedBlock = skipped.length
     ? '\n\nNot applied (left unchanged) — re-send these on their own:\n' + skipped.join('\n')
+    : '';
+  const payBlock = payEntries.length
+    ? '\n\nPay noted privately (not on the site):\n' +
+      payEntries.map(p => '- ' + p.name + ' (' + p.date + '): ' + p.fee).join('\n')
     : '';
 
   const repo = props.getProperty('GITHUB_REPO');
@@ -129,7 +146,7 @@ function handleMessage_(message, props) {
   GmailApp.sendEmail(
     props.getProperty('TRUSTED_SENDER'),
     'Website updated: ' + summary,
-    'Done.\n\n' + summary + skippedBlock + '\n\n' +
+    'Done.\n\n' + summary + skippedBlock + payBlock + '\n\n' +
     'The "#" is the current position by date and can shift when an earlier ' +
     'show is added — to change a show later, name it and give its date.\n\n' +
     'Live site: https://chloericeball.github.io/standup/shows.html\n' +
@@ -144,8 +161,9 @@ function describeOp_(op) {
     return 'Added "' + op.show.name + '" (' + op.show.date + ') — now #' + op.show.number;
   }
   if (op.kind === 'edit') {
+    const changedDesc = op.changed.length ? op.changed.join(', ') : 'pay noted privately';
     return 'Updated "' + op.show.name + '" (' + op.show.date + ') [' +
-      op.changed.join(', ') + '] — now #' + op.show.number;
+      changedDesc + '] — now #' + op.show.number;
   }
   return 'Removed "' + op.removed.name + '" (' + op.removed.date + ')';
 }
@@ -196,13 +214,14 @@ const COMMAND_SCHEMA = {
           fields: {
             type: 'object',
             properties: {
-              name: { type: ['string', 'null'] },
+              name: { type: ['string', 'null'], description: 'For add_show, optional — if the email never names the show, leave this null and a placeholder derived from the venue is used instead.' },
               date: { type: ['string', 'null'], description: 'ISO YYYY-MM-DD' },
               time: { type: ['string', 'null'], description: 'Display text, e.g. "8:00 PM" or "TBD"' },
               venueName: { type: ['string', 'null'] },
               venueUrl: { type: ['string', 'null'], description: 'Google Maps link or similar, only if stated' },
               ticketUrl: { type: ['string', 'null'] },
-              notes: { type: ['array', 'null'], items: { type: 'string' } }
+              notes: { type: ['array', 'null'], items: { type: 'string' } },
+              fee: { type: ['string', 'null'], description: 'Pay/fee for this show if the email mentions one, free text as stated (e.g. "$150", "100 USD", "unpaid"). Never shown on the public site — recorded privately only. Null if not mentioned.' }
             }
           }
         },
@@ -228,10 +247,11 @@ function extractCommand_(body, props, shows) {
     'Rules:\n' +
     '- One email may ask for several changes. Put one entry in "commands" per distinct show being added, edited, or removed, in the order the email presents them. The changes are applied independently, so still emit the commands you are sure about even if another part of the email is unclear.\n' +
     '- If the email deliberately targets several shows at once ("both", "all", "every X show", or a plural like "the Tuesday shows"), expand it into one command per matching show, each pinned to that show\'s own target_match_date (and target_show_number if the email gives one). Do NOT ask for clarification merely because more than one show matches — only when you genuinely cannot tell which shows are meant.\n' +
-    '- add_show requires at minimum fields.name and a resolvable fields.date (absolute YYYY-MM-DD; relative dates like "next Friday" are fine to resolve using today\'s date). If a show being added lacks a name or resolvable date, describe it in clarification_needed instead of emitting an add_show for it.\n' +
+    '- add_show requires a resolvable fields.date (absolute YYYY-MM-DD; relative dates like "next Friday" are fine to resolve using today\'s date). fields.name is NOT required — if the email never names the show, leave fields.name null rather than inventing one; a placeholder based on the venue is filled in automatically. If a show being added lacks a resolvable date, describe it in clarification_needed instead of emitting an add_show for it.\n' +
     '- edit_show and remove_show must identify a target. Identify it by setting BOTH target_match_name (the show name exactly as it appears in the list above) AND target_match_date (that show\'s YYYY-MM-DD from the list), matching even if the email\'s wording is approximate (plural/singular, partial name). Additionally set target_show_number only if the email explicitly cites a #N. Site show numbers renumber by date whenever an earlier show is added, so name+date is the reliable handle. If one change could refer to more than one show and you cannot tell which, describe just that change in clarification_needed and still emit the other commands.\n' +
     '- Do not chain commands that depend on each other within one email (e.g. adding a show and then editing that same just-added show) — describe that in clarification_needed instead.\n' +
     '- For edit_show with notes: set notes_mode to "append" when the email adds a note, and "replace" only when it explicitly changes or replaces the existing notes.\n' +
+    '- If the email states what the show pays (a fee, flat rate, "unpaid", etc.), set fields.fee to that text on the add_show/edit_show command for that show. This is tracked privately and never appears on the site, so never skip or soften it, and never invent a fee that was not stated.\n' +
     '- Never invent venue names, URLs, or ticket links that are not stated or clearly implied in the email — leave those null rather than guessing.\n' +
     '- If the email is not a request to add/edit/remove any show, return an empty commands array and leave clarification_needed null.\n' +
     '- Today\'s date is ' + today + ' (Asia/Taipei), for resolving relative dates.';
@@ -349,14 +369,18 @@ function findTargetShow_(shows, command) {
 }
 
 function addShow_(shows, fields) {
-  if (!fields.name || !fields.date) throw new Error('Missing show name or date.');
+  if (!fields.date) throw new Error('Missing show date.');
   // number/color are placeholders; renumberByDate_ sets the real values once
   // all commands in the email have been applied.
   const venueName = fields.venueName || 'TBD';
+  // No name given by the email: fall back to a venue-based placeholder
+  // (checked against the raw field, not the TBD-defaulted venueName above,
+  // so a nameless+venueless show gets "Show" rather than "TBD show").
+  const name = fields.name || (fields.venueName ? fields.venueName + ' show' : 'Show');
   const show = {
     number: 0,
     color: 'coral',
-    name: fields.name,
+    name: name,
     instagram: null,
     date: fields.date,
     time: fields.time || null,
@@ -394,7 +418,9 @@ function editShow_(shows, command) {
       changed.push(key);
     }
   });
-  if (!changed.length) throw new Error('Nothing to change was specified.');
+  // A fee-only edit is valid (recorded privately below) even though it
+  // doesn't touch any field on the public show record.
+  if (!changed.length && !f.fee) throw new Error('Nothing to change was specified.');
   return { shows: shows, kind: 'edit', show: target, changed: changed };
 }
 
@@ -446,6 +472,39 @@ function timeToMinutes_(time) {
   return hour * 60 + minute;
 }
 
+// ── Private pay tracking (Google Sheet, never committed to GitHub) ────────
+
+const PAY_SHEET_PROP = 'PAY_SHEET_ID';
+
+// Creates the private pay-tracking Sheet on first use and remembers its id
+// in Script Properties. Only this script (running as you) can read it — it
+// never touches the public repo.
+function ensurePaySheet_(props) {
+  const existingId = props.getProperty(PAY_SHEET_PROP);
+  if (existingId) {
+    try {
+      return SpreadsheetApp.openById(existingId);
+    } catch (err) {
+      // Fall through and recreate if the stored id no longer resolves
+      // (e.g. the sheet was deleted).
+    }
+  }
+  const ss = SpreadsheetApp.create('Standup Pay Tracker');
+  const sheet = ss.getSheets()[0];
+  sheet.setName('Pay');
+  sheet.appendRow(['Date', 'Show', 'Venue', 'Fee', 'Paid?']);
+  sheet.setFrozenRows(1);
+  props.setProperty(PAY_SHEET_PROP, ss.getId());
+  Logger.log('Created private pay tracker: %s', ss.getUrl());
+  return ss;
+}
+
+function recordPay_(props, entries) {
+  const ss = ensurePaySheet_(props);
+  const sheet = ss.getSheetByName('Pay') || ss.getSheets()[0];
+  entries.forEach(e => sheet.appendRow([e.date, e.name, e.venueName || '', e.fee, '']));
+}
+
 // ── Helpers ─────────────────────────────────────────────────────────────
 
 function requireProp_(props, key) {
@@ -464,9 +523,12 @@ function ensureLabels_() {
 
 /** Run once after filling in Script Properties, to create labels + trigger. */
 function setup() {
+  const props = PropertiesService.getScriptProperties();
   ensureLabels_();
   recreateTrigger_();
-  Logger.log('Setup complete. Send a test command email, then wait for the trigger (or run processCommandEmails manually).');
+  const paySheet = ensurePaySheet_(props);
+  Logger.log('Setup complete. Private pay tracker: %s', paySheet.getUrl());
+  Logger.log('Send a test command email, then wait for the trigger (or run processCommandEmails manually).');
 }
 
 function recreateTrigger_() {

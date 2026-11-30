@@ -69,12 +69,38 @@ the rest still go through, and the reply email lists what was skipped and why.
 The one thing you can't do in a single email is add a show and then edit that
 same just-added show in the same email — send that as two.
 
-Good to include when adding a show: **name** and **date** are required
-(everything else defaults to TBD or is left off). For edits/removes, identify
-the show by **name + date** — that's what the script matches on, and it stays
-valid even as numbers shift (see below). A `#N` still works if it's current,
-but name + date is safer. If a single show can't be pinned down, you'll get an
-email asking you to be specific about that one.
+Good to include when adding a show: **date** is the only thing that's
+actually required (everything else defaults to TBD, "Show"/"&lt;Venue&gt; show",
+or is left off — see below). For edits/removes, identify the show by
+**name + date** — that's what the script matches on, and it stays valid even
+as numbers shift (see below). A `#N` still works if it's current, but name +
+date is safer. If a single show can't be pinned down, you'll get an email
+asking you to be specific about that one.
+
+You don't have to name the show — a venue is enough:
+
+- "Add a gig at Revolver on Dec 10, 8pm." → added as "Revolver show".
+- "Got a show at Two Three on Dec 17, 9pm, no name for this one yet." →
+  added as "Two Three Comedy show".
+
+With no name *or* venue it's just added as "Show" — fine as a stand-in until
+you send an edit with the real details.
+
+## Pay tracking (private, never on the site)
+
+If an email mentions what a show pays, say so and it's written to a private
+Google Sheet called **"Standup Pay Tracker"** — never to `shows.json`, never
+to GitHub, never to the public site. It's created automatically the first
+time it's needed (or during `setup`, see below) under your own Google
+account, with one row per show: date, show, venue, fee, and a blank "Paid?"
+column you can tick off yourself.
+
+- "Add a show at Revolver on Dec 10, 8pm, they're paying $100."
+- "The fee for Craft Comedy on Sep 12 ended up being $150, not what we
+  thought." (fee-only edits are fine — nothing else about the show changes)
+
+The confirmation email repeats back what was recorded so you can double-check
+it, but that line never goes in the GitHub commit message either.
 
 ## One-time setup
 
@@ -118,9 +144,10 @@ this script instead.
    | `COMMAND_ALIAS` | `cloe.creativeworks+website@gmail.com` |
 
 5. In the editor toolbar, select the function dropdown → `setup` → **Run**.
-   The first run will prompt you to authorize the script (Gmail + external
-   requests) — approve it. This creates the Gmail labels and the 10-minute
-   trigger.
+   The first run will prompt you to authorize the script (Gmail, Sheets, and
+   external requests) — approve it. This creates the Gmail labels, the
+   10-minute trigger, and the private "Standup Pay Tracker" Sheet (its URL is
+   logged under **Executions** if you want to open it directly).
 6. Select `testConnections` → **Run**. Check **Executions** (left sidebar) —
    it should log a successful GitHub read and a successful Gemini extraction
    (`{"commands":[...]}`), with no errors. This doesn't touch email or commit
@@ -179,3 +206,6 @@ new commit on GitHub. Then send a follow-up to remove it:
   editing `shows.html` by hand, or asking Claude Code to change something) so
   you're not working from a stale copy. Since the script only ever touches
   `shows.json`, this is normally a clean fast-forward with no conflicts.
+- **If you already had this script set up before pay tracking existed**,
+  paste in the updated `Code.gs` and re-run `setup` once — it now needs the
+  Google Sheets scope too, so you'll get a fresh authorization prompt.

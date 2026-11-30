@@ -795,21 +795,6 @@
   {
     "number": 50,
     "color": "coral",
-    "name": "Changhua Comedy Live",
-    "instagram": null,
-    "date": "2027-01-16",
-    "time": null,
-    "venueName": "TBD",
-    "venueUrl": null,
-    "ticketUrl": null,
-    "notes": [
-      "20 min"
-    ],
-    "video": null
-  },
-  {
-    "number": 51,
-    "color": "gold",
     "name": "Japanese Open Mic",
     "instagram": null,
     "date": "2027-01-23",
@@ -823,8 +808,8 @@
     "video": null
   },
   {
-    "number": 52,
-    "color": "coral",
+    "number": 51,
+    "color": "gold",
     "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
     "instagram": null,
     "date": "2027-02-13",
@@ -834,6 +819,21 @@
     "ticketUrl": null,
     "notes": [
       "Opening for Vincent"
+    ],
+    "video": null
+  },
+  {
+    "number": 52,
+    "color": "coral",
+    "name": "Changhua Comedy Live",
+    "instagram": null,
+    "date": "2027-02-19",
+    "time": null,
+    "venueName": "TBD",
+    "venueUrl": null,
+    "ticketUrl": null,
+    "notes": [
+      "20 min"
     ],
     "video": null
   }

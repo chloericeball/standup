@@ -187,10 +187,6 @@
             align-items: flex-start;
         }
 
-        .filter-details {
-            position: relative;
-        }
-
         .filter-details summary, .video-toggle {
             list-style: none;
             font-family: inherit;
@@ -243,9 +239,11 @@
         }
 
         .filter-panel {
+            /* top/left are set in JS (positionPanel), below the whole filter
+               row rather than just this dropdown's own button, so it can
+               never overlap a sibling pill that wrapped onto a later line —
+               same positioning logic on every screen size, mobile included. */
             position: absolute;
-            top: calc(100% + 0.5rem);
-            left: 0;
             /* No max-height/overflow here: these lists are 2-3 items, so
                there's nothing to ever need internal scrolling for, and so
                nothing that could clip an item off. */
@@ -351,19 +349,6 @@
 
             .filter-summary {
                 margin-top: 0.75rem;
-            }
-
-            /* On a narrow screen the filter row wraps onto several lines, so
-               a dropdown floating below just its own button can overlap a
-               sibling pill wrapped onto the next line (e.g. "With video"
-               peeking out from under the Language panel) instead of being
-               covered by it. Falling back to a plain block here avoids any
-               overlap entirely: the panel pushes the next line down instead
-               of floating over it. Wider screens keep the floating style. */
-            .filter-panel {
-                position: static;
-                margin-top: 0.5rem;
-                max-width: none;
             }
         }
 
@@ -935,12 +920,45 @@ function buildFilters() {
         '<div class="filter-summary" id="filter-summary"></div>';
 
     const detailsEls = Array.from(box.querySelectorAll('.filter-details'));
+    const filterRow = box.querySelector('.filter-row');
 
-    // Only one dropdown open at a time.
+    // Positions a panel below the WHOLE filter row (not just its own
+    // summary) and left-aligned with its own summary — same on every screen
+    // size, so it can never overlap a sibling pill that wrapped onto a later
+    // line, while still visually connecting to the button that opened it.
+    function positionPanel(d) {
+        const panel = d.querySelector('.filter-panel');
+        const summary = d.querySelector('summary');
+        const boxRect = box.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        const rowRect = filterRow.getBoundingClientRect();
+        panel.style.left = (summaryRect.left - boxRect.left) + 'px';
+        panel.style.top = (rowRect.bottom - boxRect.top + 8) + 'px';
+    }
+
+    // Only one dropdown open at a time, and (re)position whichever one ends
+    // up open. Driven by the summary's own click rather than the native
+    // "toggle" event: <details> toggles `open` as part of the click's
+    // default action, which can run after bubble-phase listeners (and isn't
+    // consistently observable as a "toggle" event everywhere), so this
+    // explicitly waits a tick for that to settle before reading `d.open` —
+    // reliable regardless of exactly when/whether "toggle" itself fires.
     detailsEls.forEach(function(d) {
-        d.addEventListener('toggle', function() {
-            if (d.open) detailsEls.forEach(function(other) { if (other !== d) other.open = false; });
+        d.querySelector('summary').addEventListener('click', function() {
+            setTimeout(function() {
+                if (d.open) {
+                    detailsEls.forEach(function(other) { if (other !== d) other.open = false; });
+                    positionPanel(d);
+                }
+            }, 0);
         });
+    });
+
+    // Re-position on resize/orientation change (wrapping can shift the row's
+    // height, or the open button's own position).
+    window.addEventListener('resize', function() {
+        const open = detailsEls.find(function(d) { return d.open; });
+        if (open) positionPanel(open);
     });
 
     // Belt-and-suspenders UX on top of the native toggle: outside click and

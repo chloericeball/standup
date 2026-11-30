@@ -830,7 +830,9 @@
     "venueName": "TBD",
     "venueUrl": null,
     "ticketUrl": null,
-    "notes": [],
+    "notes": [
+      "Opening for Vincent"
+    ],
     "video": null
   }
 ]

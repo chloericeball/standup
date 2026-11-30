@@ -86,6 +86,19 @@ You don't have to name the show — a venue is enough:
 With no name *or* venue it's just added as "Show" — fine as a stand-in until
 you send an edit with the real details.
 
+## Venue names: short forms are matched to the full name
+
+You don't need to type a venue's full name — "Faker's" resolves to whatever
+that venue is actually called on the site (e.g. "Faker's Comedy Club"), and
+"Two Three" resolves to "Two Three Comedy". This is a plain prefix match done
+in code (not left to the AI step): if what you typed is the start of an
+existing venue's name on the site, or an existing venue's name is the start
+of what you typed, it's swapped for that venue's exact existing spelling —
+punctuation and curly-vs-straight apostrophes included — so the venue map
+link gets picked up automatically too and the site doesn't end up with two
+near-identical venue entries. A venue that doesn't match anything already on
+the site (a genuinely new one) is added exactly as you typed it.
+
 ## Pay tracking (private, never on the site)
 
 If an email mentions what a show pays, say so and it's written to a private

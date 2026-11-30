@@ -372,11 +372,11 @@ function addShow_(shows, fields) {
   if (!fields.date) throw new Error('Missing show date.');
   // number/color are placeholders; renumberByDate_ sets the real values once
   // all commands in the email have been applied.
-  const venueName = fields.venueName || 'TBD';
+  const venueName = resolveVenueName_(shows, fields.venueName) || 'TBD';
   // No name given by the email: fall back to a venue-based placeholder
   // (checked against the raw field, not the TBD-defaulted venueName above,
   // so a nameless+venueless show gets "Show" rather than "TBD show").
-  const name = fields.name || (fields.venueName ? fields.venueName + ' show' : 'Show');
+  const name = fields.name || (fields.venueName ? venueName + ' show' : 'Show');
   const show = {
     number: 0,
     color: 'coral',
@@ -405,15 +405,55 @@ function findVenueUrl_(shows, venueName) {
   return matches[0].venueUrl;
 }
 
+// Strip everything but letters/digits (keeps CJK etc., drops spaces,
+// apostrophes — straight or curly — punctuation) so "Faker's" and
+// "Faker’s Comedy Club" compare equal up to the common prefix.
+function normalizeVenueKey_(s) {
+  return s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+// Existing venueName values on the site, most-used first, so a tie between
+// two near-identical spellings resolves to the one already established.
+function knownVenueNames_(shows) {
+  const counts = {};
+  shows.forEach(s => {
+    if (s.venueName && s.venueName !== 'TBD') counts[s.venueName] = (counts[s.venueName] || 0) + 1;
+  });
+  return Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+}
+
+// An email rarely repeats a venue's full name ("Faker's" for "Faker's Comedy
+// Club", "Two Three" for "Two Three Comedy") — if the given text is (up to
+// spelling/punctuation) a prefix of an existing venue name on the site, or
+// vice versa, reuse that venue's exact existing spelling instead of adding a
+// near-duplicate. A genuinely new venue (no existing prefix match) passes
+// through unchanged.
+function resolveVenueName_(shows, rawName) {
+  if (!rawName) return rawName;
+  const needle = normalizeVenueKey_(rawName);
+  if (needle.length < 3) return rawName;
+  for (const name of knownVenueNames_(shows)) {
+    const hay = normalizeVenueKey_(name);
+    if (hay === needle) return name;
+  }
+  for (const name of knownVenueNames_(shows)) {
+    const hay = normalizeVenueKey_(name);
+    if (hay.length >= 3 && (hay.indexOf(needle) === 0 || needle.indexOf(hay) === 0)) return name;
+  }
+  return rawName;
+}
+
 function editShow_(shows, command) {
   const target = findTargetShow_(shows, command);
   const f = command.fields || {};
   const changed = [];
   ['name', 'date', 'time', 'venueName', 'venueUrl', 'ticketUrl', 'notes'].forEach(key => {
     if (f[key] !== undefined && f[key] !== null) {
-      // "Add a note" must keep the notes already on the show, not overwrite them.
-      target[key] = (key === 'notes' && command.notes_mode !== 'replace')
+      // "Add a note" must keep the notes already on the show, not overwrite them;
+      // venueName is resolved to an existing venue's spelling where it matches.
+      target[key] = key === 'notes' && command.notes_mode !== 'replace'
         ? (target.notes || []).concat(f.notes.filter(n => (target.notes || []).indexOf(n) === -1))
+        : key === 'venueName' ? resolveVenueName_(shows, f.venueName)
         : f[key];
       changed.push(key);
     }

@@ -255,7 +255,7 @@
                there's nothing to ever need internal scrolling for, and so
                nothing that could clip an item off. */
             min-width: 200px;
-            max-width: 280px;
+            max-width: min(280px, calc(100vw - 24px));
             background: #202020;
             border: 1px solid #3d3d3d;
             border-radius: 12px;
@@ -938,10 +938,24 @@ function buildFilters() {
     function positionPanel(d) {
         const panel = d.querySelector('.filter-panel');
         const summary = d.querySelector('summary');
+        const margin = 12; // minimum gap to keep from either screen edge
         const boxRect = box.getBoundingClientRect();
         const summaryRect = summary.getBoundingClientRect();
-        panel.style.left = (summaryRect.left - boxRect.left) + 'px';
+
+        let left = summaryRect.left - boxRect.left;
+        panel.style.left = left + 'px';
         panel.style.top = (summaryRect.bottom - boxRect.top + 8) + 'px';
+
+        // If opening it here would run the panel off the right edge of the
+        // screen (e.g. "Show Type", the rightmost dropdown, at some widths),
+        // shift it left just enough to fit — clamped so that shift can't
+        // then run it off the LEFT edge instead.
+        const panelRect = panel.getBoundingClientRect();
+        const overflowRight = panelRect.right - (window.innerWidth - margin);
+        if (overflowRight > 0) {
+            left = Math.max(left - overflowRight, margin - boxRect.left);
+            panel.style.left = left + 'px';
+        }
     }
 
     // Only one dropdown open at a time, and (re)position whichever one ends

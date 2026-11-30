@@ -750,6 +750,21 @@
   {
     "number": 47,
     "color": "gold",
+    "name": "Comedy Night",
+    "instagram": null,
+    "date": "2026-12-11",
+    "time": "8:00 PM",
+    "venueName": "House of Story Wear",
+    "venueUrl": null,
+    "ticketUrl": null,
+    "notes": [
+      "20 min"
+    ],
+    "video": null
+  },
+  {
+    "number": 48,
+    "color": "coral",
     "name": "Roast of Ellery",
     "instagram": null,
     "date": "2026-12-12",
@@ -763,8 +778,38 @@
     "video": null
   },
   {
-    "number": 48,
+    "number": 49,
+    "color": "gold",
+    "name": "Tainan Comedy Live",
+    "instagram": null,
+    "date": "2027-01-15",
+    "time": null,
+    "venueName": "TBD",
+    "venueUrl": null,
+    "ticketUrl": null,
+    "notes": [
+      "20 min"
+    ],
+    "video": null
+  },
+  {
+    "number": 50,
     "color": "coral",
+    "name": "Changhua Comedy Live",
+    "instagram": null,
+    "date": "2027-01-16",
+    "time": null,
+    "venueName": "TBD",
+    "venueUrl": null,
+    "ticketUrl": null,
+    "notes": [
+      "20 min"
+    ],
+    "video": null
+  },
+  {
+    "number": 51,
+    "color": "gold",
     "name": "Japanese Open Mic",
     "instagram": null,
     "date": "2027-01-23",
@@ -776,8 +821,8 @@
     "video": null
   },
   {
-    "number": 49,
-    "color": "gold",
+    "number": 52,
+    "color": "coral",
     "name": "open for Vincent in Taipei",
     "instagram": null,
     "date": "2027-02-13",

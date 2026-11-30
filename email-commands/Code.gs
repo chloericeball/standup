@@ -272,7 +272,8 @@ const COMMAND_SCHEMA = {
               venueUrl: { type: ['string', 'null'], description: 'Google Maps link or similar, only if stated' },
               ticketUrl: { type: ['string', 'null'] },
               notes: { type: ['array', 'null'], items: { type: 'string' } },
-              fee: { type: ['string', 'null'], description: 'Pay/fee for this show if the email mentions one, free text as stated (e.g. "$150", "100 USD", "unpaid"). Never shown on the public site — recorded privately only. Null if not mentioned.' }
+              fee: { type: ['string', 'null'], description: 'Pay/fee for this show if the email mentions one, free text as stated (e.g. "$150", "100 USD", "unpaid"). Never shown on the public site — recorded privately only. Null if not mentioned.' },
+              hosting: { type: ['boolean', 'null'], description: 'True if the email says Chloe is hosting/MCing this show (e.g. "I\'m hosting", "I\'ll be the host", "co-hosting"). False if it says she is NOT hosting (a plain performer slot) or the show already has hosting:true on the site and the email removes that role. Null/omit if the email doesn\'t mention hosting at all — never guess.' }
             }
           }
         },
@@ -303,6 +304,7 @@ function extractCommand_(body, props, shows) {
     '- Do not chain commands that depend on each other within one email (e.g. adding a show and then editing that same just-added show) — describe that in clarification_needed instead.\n' +
     '- For edit_show with notes: set notes_mode to "append" when the email adds a note, and "replace" only when it explicitly changes or replaces the existing notes.\n' +
     '- If the email states what the show pays (a fee, flat rate, "unpaid", etc.), set fields.fee to that text on the add_show/edit_show command for that show. This is tracked privately and never appears on the site, so never skip or soften it, and never invent a fee that was not stated.\n' +
+    '- If the email says Chloe is hosting/MCing a show (or explicitly says she is not, e.g. correcting an earlier add), set fields.hosting to true or false on that command. Leave it null/omitted if hosting is simply not mentioned — never infer it from the show\'s name or notes alone.\n' +
     '- Never invent venue names, URLs, or ticket links that are not stated or clearly implied in the email — leave those null rather than guessing.\n' +
     '- If the email is not a request to add/edit/remove any show, return an empty commands array and leave clarification_needed null.\n' +
     '- Today\'s date is ' + today + ' (Asia/Taipei), for resolving relative dates.';
@@ -454,7 +456,8 @@ function addShow_(shows, fields) {
     venueUrl: fields.venueUrl || findVenueUrl_(shows, venueName),
     ticketUrl: fields.ticketUrl || null,
     notes: fields.notes || [],
-    video: null
+    video: null,
+    hosting: fields.hosting === true
   };
   return { shows: shows.concat([show]), kind: 'add', show: show };
 }
@@ -513,7 +516,7 @@ function editShow_(shows, command) {
   const target = findTargetShow_(shows, command);
   const f = command.fields || {};
   const changed = [];
-  ['name', 'date', 'time', 'venueName', 'venueUrl', 'ticketUrl', 'notes'].forEach(key => {
+  ['name', 'date', 'time', 'venueName', 'venueUrl', 'ticketUrl', 'notes', 'hosting'].forEach(key => {
     if (f[key] !== undefined && f[key] !== null) {
       // "Add a note" must keep the notes already on the show, not overwrite them;
       // venueName is resolved to an existing venue's spelling where it matches.

@@ -221,6 +221,11 @@ new commit on GitHub. Then send a follow-up to remove it:
 - Edits change only the fields you mention on the matching show's JSON entry
   — everything else (including Instagram icon and YouTube video, if any) is
   left untouched.
+- Say when you're hosting/MCing a show ("I'm hosting Friday's open mic") and
+  it's marked on the site with a gold "Hosting" pill next to the show name,
+  not just a note — say you're *not* hosting a show already marked that way
+  and it comes back off. Mentioning hosting is the only way this changes;
+  it's never guessed from a show's name or existing notes.
 - Instagram-icon links and YouTube video strips on a show aren't settable by
   email (rare, better done by hand or by asking Claude Code directly) — they
   just won't be present on shows added by email, which is fine since they're

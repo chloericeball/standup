@@ -703,10 +703,30 @@ function buildShowRowHtml(show) {
 // Add a city here when performing somewhere new.
 const ELSEWHERE_RE = /tokyo|東京|代々木|hsinchu|taichung|kaohsiung|tainan|changhua/i;
 
-// A show can belong to several filters (e.g. Funny Women shows are also Taipei shows).
+// Language tags, derived from the show's name/notes rather than stored, same
+// as the other filter categories below. A show with neither marker is plain
+// English (the default for most of the site); one with an explicit marker
+// for only one language isn't assumed to also be English just because it
+// doesn't say so (e.g. "日本語スタンダップコメディ Open Mic" is Japanese-only).
+// A Han-script name with no "中文"/"日本語"/"Chinese"/"Japanese" marker at all
+// (e.g. "台大盃喜劇比賽") defaults to Chinese rather than English.
+function showLanguages(show) {
+    const text = show.name + ' ' + (show.notes || []).join(' ');
+    const langs = [];
+    if (/日本語|japanese/i.test(text)) langs.push('japanese');
+    if (/中文|chinese/i.test(text)) langs.push('chinese');
+    if (!langs.length && /[一-鿿]/.test(show.name)) langs.push('chinese');
+    if (/english/i.test(text) || !langs.length) langs.push('english');
+    return langs;
+}
+
+// A show can belong to several filters at once (e.g. Funny Women shows are
+// also Taipei shows, or a show can be both Hosting and Chinese).
 function showCategories(show) {
     const cats = [];
     if (/funny women/i.test(show.name)) cats.push('funny-women');
+    if (show.hosting) cats.push('hosting');
+    showLanguages(show).forEach(function(l) { cats.push(l); });
     cats.push(ELSEWHERE_RE.test(show.name + ' ' + show.venueName) ? 'elsewhere' : 'taipei');
     return cats.join(' ');
 }
@@ -714,10 +734,19 @@ function showCategories(show) {
 const FILTER_CATEGORIES = [
     { key: 'all', label: 'All' },
     { key: 'funny-women', label: 'Funny Women' },
+    { key: 'hosting', label: 'Hosting' },
+    { key: 'chinese', label: 'Chinese' },
+    { key: 'english', label: 'English' },
+    { key: 'japanese', label: 'Japanese' },
     { key: 'taipei', label: 'Taipei' },
     { key: 'elsewhere', label: 'Elsewhere' }
 ];
-const filterState = { cat: 'all', videoOnly: false };
+// Chips are independent toggles, not a single radio pick: any combination
+// can be active together, and a show must match ALL of them (plus the video
+// toggle) to stay visible. "All" just means "nothing picked" — clicking it
+// clears the set, and it lights back up on its own once everything else is
+// toggled off.
+const filterState = { cats: new Set(), videoOnly: false };
 
 function buildFilters() {
     const box = document.getElementById('show-filters');
@@ -737,8 +766,15 @@ function buildFilters() {
     box.addEventListener('click', function(e) {
         const chip = e.target.closest('.filter-chip');
         if (!chip) return;
-        if (chip.hasAttribute('data-video-toggle')) filterState.videoOnly = !filterState.videoOnly;
-        else filterState.cat = chip.dataset.cat;
+        if (chip.hasAttribute('data-video-toggle')) {
+            filterState.videoOnly = !filterState.videoOnly;
+        } else if (chip.dataset.cat === 'all') {
+            filterState.cats.clear();
+        } else if (filterState.cats.has(chip.dataset.cat)) {
+            filterState.cats.delete(chip.dataset.cat);
+        } else {
+            filterState.cats.add(chip.dataset.cat);
+        }
         applyFilters();
     });
     applyFilters();
@@ -747,7 +783,9 @@ function buildFilters() {
 function applyFilters() {
     const box = document.getElementById('show-filters');
     box.querySelectorAll('.filter-chip').forEach(function(chip) {
-        const on = chip.hasAttribute('data-video-toggle') ? filterState.videoOnly : chip.dataset.cat === filterState.cat;
+        const on = chip.hasAttribute('data-video-toggle') ? filterState.videoOnly
+            : chip.dataset.cat === 'all' ? filterState.cats.size === 0
+            : filterState.cats.has(chip.dataset.cat);
         chip.classList.toggle('active', on);
         chip.setAttribute('aria-pressed', on);
     });
@@ -762,7 +800,8 @@ function applyFilters() {
             dividers.push(dividerVisible);
             section = dividers.length === 1 ? 'upcoming' : 'past';
         } else if (el.classList.contains('show-row')) {
-            const show = (filterState.cat === 'all' || el.dataset.cats.split(' ').indexOf(filterState.cat) !== -1) &&
+            const rowCats = el.dataset.cats.split(' ');
+            const show = Array.from(filterState.cats).every(function(c) { return rowCats.indexOf(c) !== -1; }) &&
                          (!filterState.videoOnly || el.dataset.video === '1');
             el.hidden = !show;
             if (show) {

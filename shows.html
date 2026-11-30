@@ -295,6 +295,20 @@
 
         .show-name a:hover { opacity: 0.7; }
 
+        .show-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #FAB600;
+            border: 1px solid rgba(250, 182, 0, 0.5);
+            border-radius: 999px;
+            padding: 0.15rem 0.5rem;
+            flex-shrink: 0;
+        }
+
         .show-meta {
             font-size: 0.82rem;
             font-weight: 300;
@@ -649,7 +663,8 @@ function formatShowDate(iso) {
 }
 
 function buildShowRowHtml(show) {
-    const nameHtml = escapeHtml(show.name) + (show.instagram
+    const hostingHtml = show.hosting ? ' <span class="show-pill">Hosting</span>' : '';
+    const nameHtml = escapeHtml(show.name) + hostingHtml + (show.instagram
         ? ' <a href="' + escapeAttr(show.instagram.url) + '" target="_blank" rel="noopener" aria-label="' + escapeAttr(show.instagram.label) + '">' + IG_SVG + '</a>'
         : '');
     const metaBits = [escapeHtml(formatShowDate(show.date))];

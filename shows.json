@@ -15,7 +15,8 @@
     "notes": [
       "How to distinguish the real Confucius from the fake Western one"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 2,
@@ -30,7 +31,8 @@
     "notes": [
       "My deportation experience"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 3,
@@ -51,7 +53,8 @@
     "video": {
       "url": "https://youtu.be/PrpvR3jLKXg",
       "id": "PrpvR3jLKXg"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 4,
@@ -72,7 +75,8 @@
     "video": {
       "url": "https://youtu.be/TtckDa4dbRg",
       "id": "TtckDa4dbRg"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 5,
@@ -87,7 +91,8 @@
     "notes": [
       "First show at a different comedy club"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 6,
@@ -102,7 +107,8 @@
     "notes": [
       "First PowerPoint comedy; corporate humor + comedian inside jokes"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 7,
@@ -123,7 +129,8 @@
     "video": {
       "url": "https://youtu.be/5yWNILhF9bE",
       "id": "5yWNILhF9bE"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 8,
@@ -136,7 +143,8 @@
     "venueUrl": "https://maps.app.goo.gl/WsczSCkdVnQA5LLd6?g_st=ic",
     "ticketUrl": null,
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 9,
@@ -157,7 +165,8 @@
     "video": {
       "url": "https://youtu.be/Nq5A1Qqmzpg",
       "id": "Nq5A1Qqmzpg"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 10,
@@ -170,7 +179,8 @@
     "venueUrl": "https://maps.app.goo.gl/WsczSCkdVnQA5LLd6?g_st=ic",
     "ticketUrl": null,
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 11,
@@ -191,7 +201,8 @@
     "video": {
       "url": "https://youtu.be/p3Ta4eVb9EM",
       "id": "p3Ta4eVb9EM"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 12,
@@ -206,7 +217,8 @@
     "notes": [
       "First show abroad!"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 13,
@@ -224,7 +236,8 @@
     "notes": [
       "First time co-hosting a show!"
     ],
-    "video": null
+    "video": null,
+    "hosting": true
   },
   {
     "number": 14,
@@ -239,7 +252,8 @@
     "notes": [
       "First time opening for an international comedian!"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 15,
@@ -261,7 +275,8 @@
     "video": {
       "url": "https://youtu.be/IMnjdeeOiZU",
       "id": "IMnjdeeOiZU"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 16,
@@ -276,7 +291,8 @@
     "notes": [
       "8 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 17,
@@ -295,7 +311,8 @@
       "First show outside Taipei!",
       "15 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 18,
@@ -310,7 +327,8 @@
     "notes": [
       "15 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 19,
@@ -325,7 +343,8 @@
     "notes": [
       "5-7 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 20,
@@ -340,7 +359,8 @@
     "notes": [
       "Host + 10-12 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": true
   },
   {
     "number": 21,
@@ -362,7 +382,8 @@
     "video": {
       "url": "https://youtu.be/Q-0VFLN9FMk",
       "id": "Q-0VFLN9FMk"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 22,
@@ -377,7 +398,8 @@
     "notes": [
       "5-7 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 23,
@@ -395,7 +417,8 @@
     "video": {
       "url": "https://youtube.com/shorts/XtND9Xagxw8",
       "id": "XtND9Xagxw8"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 24,
@@ -413,7 +436,8 @@
     "notes": [
       "7 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 25,
@@ -429,7 +453,8 @@
       "Free show with one drink — no tickets needed, just come!",
       "5 min + some bits with the cards"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 26,
@@ -444,7 +469,8 @@
     "notes": [
       "5-7 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 27,
@@ -459,7 +485,8 @@
     "notes": [
       "Host + 10 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": true
   },
   {
     "number": 28,
@@ -478,7 +505,8 @@
     "video": {
       "url": "https://youtu.be/lwXGT494v-M",
       "id": "lwXGT494v-M"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 29,
@@ -493,7 +521,8 @@
     "notes": [
       "Hosting in Japanese"
     ],
-    "video": null
+    "video": null,
+    "hosting": true
   },
   {
     "number": 30,
@@ -511,7 +540,8 @@
     "video": {
       "url": "https://youtu.be/NJXMSFOW4Co",
       "id": "NJXMSFOW4Co"
-    }
+    },
+    "hosting": true
   },
   {
     "number": 31,
@@ -524,7 +554,8 @@
     "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
     "ticketUrl": "https://www.accupass.com/event/2608140745395616016800",
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 32,
@@ -537,7 +568,8 @@
     "venueUrl": "https://maps.app.goo.gl/MkgHkwSF2R63nysw6?g_st=ic",
     "ticketUrl": null,
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 33,
@@ -552,7 +584,8 @@
     "notes": [
       "5 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 34,
@@ -568,7 +601,8 @@
     "video": {
       "url": "https://youtu.be/pR0CxqMRzK8",
       "id": "pR0CxqMRzK8"
-    }
+    },
+    "hosting": false
   },
   {
     "number": 35,
@@ -583,7 +617,8 @@
     "notes": [
       "15 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 36,
@@ -599,7 +634,8 @@
     "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
     "ticketUrl": "https://www.eventbrite.co.uk/e/funny-women-taipei-october-tickets-2000972650061?utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-term=listing&utm-source=wsa&aff=ebdsshwebmobile",
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 37,
@@ -612,7 +648,8 @@
     "venueUrl": "https://maps.app.goo.gl/MFPS65t56dkqosHv6",
     "ticketUrl": null,
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 38,
@@ -625,7 +662,8 @@
     "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
     "ticketUrl": "https://facebook.com/events/s/zachs-farewell-show/1531817405414789/",
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 39,
@@ -638,7 +676,8 @@
     "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
     "ticketUrl": "https://www.accupass.com/event/2610011400221552824046",
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 40,
@@ -653,7 +692,8 @@
     "notes": [
       "Hosting in Japanese"
     ],
-    "video": null
+    "video": null,
+    "hosting": true
   },
   {
     "number": 41,
@@ -669,7 +709,8 @@
     "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
     "ticketUrl": "https://www.eventbrite.co.uk/e/funny-women-taipei-birthday-show-tickets-2003590771934",
     "notes": [],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 42,
@@ -684,7 +725,8 @@
     "notes": [
       "15 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 43,
@@ -700,7 +742,8 @@
       "Doors open 6:30 PM",
       "Admission free (1 drink order required; cash only)"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 44,
@@ -715,7 +758,8 @@
     "notes": [
       "主持人　MCです"
     ],
-    "video": null
+    "video": null,
+    "hosting": true
   },
   {
     "number": 45,
@@ -730,7 +774,8 @@
     "notes": [
       "當評審"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 46,
@@ -745,7 +790,8 @@
     "notes": [
       "Opening for Zenjiro"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 47,
@@ -757,10 +803,9 @@
     "venueName": "Riff Bar",
     "venueUrl": "https://maps.app.goo.gl/woHaK3ZdCdBFkXT97?g_st=ic",
     "ticketUrl": null,
-    "notes": [
-      "Hosting"
-    ],
-    "video": null
+    "notes": [],
+    "video": null,
+    "hosting": true
   },
   {
     "number": 48,
@@ -775,7 +820,8 @@
     "notes": [
       "20 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 49,
@@ -790,7 +836,8 @@
     "notes": [
       "6 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 50,
@@ -802,10 +849,9 @@
     "venueName": "Riff Bar",
     "venueUrl": "https://maps.app.goo.gl/woHaK3ZdCdBFkXT97?g_st=ic",
     "ticketUrl": null,
-    "notes": [
-      "Hosting"
-    ],
-    "video": null
+    "notes": [],
+    "video": null,
+    "hosting": true
   },
   {
     "number": 51,
@@ -820,7 +866,8 @@
     "notes": [
       "20 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 52,
@@ -832,10 +879,9 @@
     "venueName": "Faker’s Comedy Club",
     "venueUrl": "https://maps.app.goo.gl/Y8QpuDhnqZY6uKQF7?g_st=ic",
     "ticketUrl": null,
-    "notes": [
-      "Hosting"
-    ],
-    "video": null
+    "notes": [],
+    "video": null,
+    "hosting": true
   },
   {
     "number": 53,
@@ -850,7 +896,8 @@
     "notes": [
       "Opening for Vincent"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   },
   {
     "number": 54,
@@ -865,6 +912,7 @@
     "notes": [
       "20 min"
     ],
-    "video": null
+    "video": null,
+    "hosting": false
   }
 ]

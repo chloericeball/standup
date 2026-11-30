@@ -173,13 +173,19 @@
             margin-bottom: 1.5rem;
         }
 
-        .filter-dropdown {
-            position: relative;
-            display: inline-block;
-            max-width: 100%;
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: flex-start;
         }
 
-        .filter-toggle {
+        .filter-details {
+            position: relative;
+        }
+
+        .filter-details summary, .video-toggle {
+            list-style: none;
             font-family: inherit;
             font-size: 0.85rem;
             font-weight: 600;
@@ -193,30 +199,39 @@
             align-items: center;
             gap: 0.6rem;
             max-width: 100%;
-            transition: border-color 0.2s, background 0.2s;
+            transition: border-color 0.2s;
         }
 
-        .filter-toggle:hover {
+        .filter-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .filter-details summary::marker {
+            content: '';
+        }
+
+        .filter-details summary:hover, .video-toggle:hover {
             border-color: #555;
         }
 
-        .filter-toggle[aria-expanded="true"] {
+        .filter-details[open] summary {
             border-color: #3332FF;
         }
 
-        .filter-toggle-label {
+        .filter-details .label-text {
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            max-width: 150px;
         }
 
-        .filter-toggle .chev {
+        .filter-details .chev {
             flex-shrink: 0;
             opacity: 0.6;
             transition: transform 0.2s;
         }
 
-        .filter-toggle[aria-expanded="true"] .chev {
+        .filter-details[open] .chev {
             transform: rotate(180deg);
         }
 
@@ -225,7 +240,7 @@
             top: calc(100% + 0.5rem);
             left: 0;
             z-index: 50;
-            min-width: 230px;
+            min-width: 200px;
             max-height: 70vh;
             overflow-y: auto;
             background: #202020;
@@ -236,15 +251,6 @@
             display: flex;
             flex-direction: column;
             gap: 0.1rem;
-        }
-
-        .filter-group-label {
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: #777;
-            padding: 0.55rem 0.6rem 0.2rem;
         }
 
         .filter-option {
@@ -261,6 +267,7 @@
             display: flex;
             align-items: center;
             gap: 0.65rem;
+            width: 100%;
             transition: background 0.15s, color 0.15s;
         }
 
@@ -282,12 +289,14 @@
             position: relative;
         }
 
-        .filter-option.active .opt-check {
+        .filter-option.active .opt-check,
+        .video-toggle input:checked ~ .opt-check {
             background: #3332FF;
             border-color: #3332FF;
         }
 
-        .filter-option.active .opt-check::after {
+        .filter-option.active .opt-check::after,
+        .video-toggle input:checked ~ .opt-check::after {
             content: '';
             position: absolute;
             left: 3px;
@@ -303,16 +312,21 @@
             flex: 1;
         }
 
-        .filter-option .count {
+        .filter-option .count, .video-toggle .count {
             opacity: 0.6;
             font-weight: 400;
             font-size: 0.8rem;
         }
 
-        .filter-option-divider {
-            height: 1px;
-            background: #2a2a2a;
-            margin: 0.3rem 0.2rem;
+        .video-toggle input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .video-toggle:has(input:checked) {
+            border-color: #3332FF;
         }
 
         .filter-summary {
@@ -322,7 +336,7 @@
         }
 
         @media (max-width: 480px) {
-            .filter-toggle {
+            .filter-details summary, .video-toggle {
                 font-size: 0.8rem;
                 padding: 0.5rem 0.85rem;
             }
@@ -833,126 +847,121 @@ function showCategories(show) {
 // Grouped into labeled sections in the dropdown panel; flattened wherever the
 // code just needs every option (counts, active-state, summary labels).
 const FILTER_GROUPS = [
-    { label: 'Language', options: [
+    { key: 'language', label: 'Language', options: [
         { key: 'chinese', label: 'Chinese' },
         { key: 'english', label: 'English' },
         { key: 'japanese', label: 'Japanese' }
     ] },
-    { label: 'Show', options: [
+    { key: 'location', label: 'Location', options: [
         { key: 'taipei', label: 'Taipei' },
         { key: 'elsewhere', label: 'Elsewhere' }
     ] },
-    { label: 'Show Type', options: [
+    { key: 'showtype', label: 'Show Type', options: [
         { key: 'funny-women', label: 'Funny Women' },
         { key: 'hosting', label: 'Hosting' },
         { key: 'others', label: 'Others' }
     ] }
 ];
-const FILTER_CATEGORIES = [{ key: 'all', label: 'All' }].concat(
-    FILTER_GROUPS.reduce(function(acc, g) { return acc.concat(g.options); }, [])
-);
-// Chips are independent toggles, not a single radio pick: any combination
-// can be active together, and a show must match ALL of them (plus the video
-// toggle) to stay visible. "All" just means "nothing picked" — clicking it
-// clears the set, and it lights back up on its own once everything else is
-// toggled off.
+// Each group is its own <details> dropdown; options within and across groups
+// are independent toggles (any combination can be active), and a show must
+// match ALL active ones (plus the video checkbox) to stay visible. Using
+// native <details>/<summary> means open/close is the browser's own built-in
+// behavior — clicking a summary always works regardless of any CSS here,
+// instead of relying on toggling a `hidden` attribute ourselves (which a
+// plain `.filter-panel { display: flex }` rule can silently override, since
+// author CSS beats the UA's own `[hidden]` rule at equal specificity — that
+// was the previous bug).
 const filterState = { cats: new Set(), videoOnly: false };
 
 function buildFilters() {
     const box = document.getElementById('show-filters');
     const rows = Array.from(document.querySelectorAll('#list-view .show-row'));
-    const counts = { all: rows.length };
+    const counts = {};
     rows.forEach(function(r) { r.dataset.cats.split(' ').forEach(function(c) { counts[c] = (counts[c] || 0) + 1; }); });
     const videoCount = rows.filter(function(r) { return r.dataset.video === '1'; }).length;
 
-    function optionHtml(attrs, label, count) {
-        return '<button type="button" class="filter-option" ' + attrs + ' data-label="' + label + '">' +
+    function optionHtml(key, label, count) {
+        return '<button type="button" class="filter-option" data-cat="' + key + '" data-label="' + label + '">' +
             '<span class="opt-check" aria-hidden="true"></span>' +
             '<span class="opt-label">' + label + '</span>' +
             '<span class="count">' + count + '</span></button>';
     }
 
-    box.innerHTML =
-        '<div class="filter-dropdown">' +
-            '<button type="button" class="filter-toggle" id="filter-toggle" aria-haspopup="true" aria-expanded="false">' +
-                '<span class="filter-toggle-label" id="filter-toggle-label">All shows</span>' +
+    const detailsHtml = FILTER_GROUPS.map(function(g) {
+        return '<details class="filter-details" data-group="' + g.key + '">' +
+            '<summary>' +
+                '<span class="label-text">' + g.label + '</span>' +
                 '<svg class="chev" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">' +
                     '<path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
                 '</svg>' +
-            '</button>' +
-            '<div class="filter-panel" id="filter-panel" hidden>' +
-                optionHtml('data-cat="all"', 'All', counts.all) +
-                '<div class="filter-option-divider"></div>' +
-                FILTER_GROUPS.map(function(g) {
-                    return '<div class="filter-group-label">' + g.label + '</div>' +
-                        g.options.map(function(o) {
-                            return optionHtml('data-cat="' + o.key + '"', o.label, counts[o.key] || 0);
-                        }).join('');
-                }).join('') +
-                '<div class="filter-option-divider"></div>' +
-                optionHtml('data-video-toggle', 'With video', videoCount) +
+            '</summary>' +
+            '<div class="filter-panel">' +
+                g.options.map(function(o) { return optionHtml(o.key, o.label, counts[o.key] || 0); }).join('') +
             '</div>' +
+        '</details>';
+    }).join('');
+
+    box.innerHTML =
+        '<div class="filter-row">' +
+            detailsHtml +
+            '<label class="video-toggle">' +
+                '<input type="checkbox" id="video-only-checkbox">' +
+                '<span class="opt-check" aria-hidden="true"></span>' +
+                '<span>With video</span>' +
+                '<span class="count">' + videoCount + '</span>' +
+            '</label>' +
         '</div>' +
         '<div class="filter-summary" id="filter-summary"></div>';
 
-    const toggleBtn = document.getElementById('filter-toggle');
-    const panel = document.getElementById('filter-panel');
+    const detailsEls = Array.from(box.querySelectorAll('.filter-details'));
 
-    function closePanel() {
-        panel.hidden = true;
-        toggleBtn.setAttribute('aria-expanded', 'false');
-    }
-
-    toggleBtn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        const willOpen = panel.hidden;
-        panel.hidden = !willOpen;
-        toggleBtn.setAttribute('aria-expanded', String(willOpen));
+    // Only one dropdown open at a time.
+    detailsEls.forEach(function(d) {
+        d.addEventListener('toggle', function() {
+            if (d.open) detailsEls.forEach(function(other) { if (other !== d) other.open = false; });
+        });
     });
 
-    panel.addEventListener('click', function(e) {
-        e.stopPropagation();
+    // Belt-and-suspenders UX on top of the native toggle: outside click and
+    // Escape also close an open dropdown. Not required for correctness —
+    // clicking a summary again always closes it regardless — just expected.
+    document.addEventListener('click', function(e) {
+        detailsEls.forEach(function(d) { if (d.open && !d.contains(e.target)) d.open = false; });
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') detailsEls.forEach(function(d) { d.open = false; });
+    });
+
+    box.addEventListener('click', function(e) {
         const chip = e.target.closest('.filter-option');
         if (!chip) return;
-        if (chip.hasAttribute('data-video-toggle')) {
-            filterState.videoOnly = !filterState.videoOnly;
-        } else if (chip.dataset.cat === 'all') {
-            filterState.cats.clear();
-        } else if (filterState.cats.has(chip.dataset.cat)) {
-            filterState.cats.delete(chip.dataset.cat);
-        } else {
-            filterState.cats.add(chip.dataset.cat);
-        }
+        if (filterState.cats.has(chip.dataset.cat)) filterState.cats.delete(chip.dataset.cat);
+        else filterState.cats.add(chip.dataset.cat);
         applyFilters();
     });
 
-    document.addEventListener('click', function(e) {
-        if (!panel.hidden && !e.target.closest('.filter-dropdown')) closePanel();
-    });
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && !panel.hidden) {
-            closePanel();
-            toggleBtn.focus();
-        }
+    document.getElementById('video-only-checkbox').addEventListener('change', function(e) {
+        filterState.videoOnly = e.target.checked;
+        applyFilters();
     });
 
     applyFilters();
 }
 
 function applyFilters() {
-    const panel = document.getElementById('filter-panel');
-    const activeLabels = [];
-    panel.querySelectorAll('.filter-option').forEach(function(chip) {
-        const on = chip.hasAttribute('data-video-toggle') ? filterState.videoOnly
-            : chip.dataset.cat === 'all' ? filterState.cats.size === 0
-            : filterState.cats.has(chip.dataset.cat);
+    const box = document.getElementById('show-filters');
+    box.querySelectorAll('.filter-option').forEach(function(chip) {
+        const on = filterState.cats.has(chip.dataset.cat);
         chip.classList.toggle('active', on);
         chip.setAttribute('aria-pressed', on);
-        if (on && chip.dataset.cat !== 'all') activeLabels.push(chip.dataset.label);
     });
-    document.getElementById('filter-toggle-label').textContent = activeLabels.length === 0 ? 'All shows'
-        : activeLabels.length <= 2 ? activeLabels.join(', ')
-        : activeLabels.length + ' filters';
+    FILTER_GROUPS.forEach(function(g) {
+        const details = box.querySelector('.filter-details[data-group="' + g.key + '"]');
+        const active = g.options.filter(function(o) { return filterState.cats.has(o.key); }).map(function(o) { return o.label; });
+        details.querySelector('.label-text').textContent = active.length ? active.join(', ') : g.label;
+    });
+    const videoCheckbox = document.getElementById('video-only-checkbox');
+    videoCheckbox.checked = filterState.videoOnly;
 
     let section = 'upcoming';
     let done = 0, upcoming = 0;

@@ -352,6 +352,19 @@
             .filter-summary {
                 margin-top: 0.75rem;
             }
+
+            /* On a narrow screen the filter row wraps onto several lines, so
+               a dropdown floating below just its own button can overlap a
+               sibling pill wrapped onto the next line (e.g. "With video"
+               peeking out from under the Language panel) instead of being
+               covered by it. Falling back to a plain block here avoids any
+               overlap entirely: the panel pushes the next line down instead
+               of floating over it. Wider screens keep the floating style. */
+            .filter-panel {
+                position: static;
+                margin-top: 0.5rem;
+                max-width: none;
+            }
         }
 
         .show-row[hidden], .shows-divider[hidden] {

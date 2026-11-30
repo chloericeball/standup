@@ -920,20 +920,21 @@ function buildFilters() {
         '<div class="filter-summary" id="filter-summary"></div>';
 
     const detailsEls = Array.from(box.querySelectorAll('.filter-details'));
-    const filterRow = box.querySelector('.filter-row');
 
-    // Positions a panel below the WHOLE filter row (not just its own
-    // summary) and left-aligned with its own summary — same on every screen
-    // size, so it can never overlap a sibling pill that wrapped onto a later
-    // line, while still visually connecting to the button that opened it.
+    // Positions a panel directly below its own summary (where you'd expect
+    // it, right under the button you clicked). #show-filters has its own
+    // explicit, high stacking context and a fully opaque background, so the
+    // panel properly covers anything it happens to overlap (e.g. a sibling
+    // pill wrapped onto a later line on mobile) instead of needing to dodge
+    // around it — dodging is what put it below "With video" instead of
+    // under the button that was actually clicked.
     function positionPanel(d) {
         const panel = d.querySelector('.filter-panel');
         const summary = d.querySelector('summary');
         const boxRect = box.getBoundingClientRect();
         const summaryRect = summary.getBoundingClientRect();
-        const rowRect = filterRow.getBoundingClientRect();
         panel.style.left = (summaryRect.left - boxRect.left) + 'px';
-        panel.style.top = (rowRect.bottom - boxRect.top + 8) + 'px';
+        panel.style.top = (summaryRect.bottom - boxRect.top + 8) + 'px';
     }
 
     // Only one dropdown open at a time, and (re)position whichever one ends

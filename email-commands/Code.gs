@@ -169,8 +169,11 @@ function describeCommandTarget_(c) {
 // Free tier (aistudio.google.com/apikey) — no billing needed. Gemini only
 // ever fills in this fixed schema; it never sees or edits shows.json itself.
 
-// gemini-2.0-flash was retired; Google's replacement is the Interactions API.
-const GEMINI_MODEL = 'gemini-3.6-flash';
+// gemini-2.0-flash was retired; this now calls the newer Interactions API
+// instead of the old generateContent endpoint. gemini-3.6-flash itself is
+// one generation behind (Google's docs use gemini-3.8-flash in examples) —
+// bump this if it gets retired too.
+const GEMINI_MODEL = 'gemini-3.8-flash';
 
 const COMMAND_SCHEMA = {
   type: 'object',
@@ -233,15 +236,16 @@ function extractCommand_(body, props, shows) {
     '- If the email is not a request to add/edit/remove any show, return an empty commands array and leave clarification_needed null.\n' +
     '- Today\'s date is ' + today + ' (Asia/Taipei), for resolving relative dates.';
 
-  const url = 'https://generativelanguage.googleapis.com/v1beta/interactions?key=' + apiKey;
+  const url = 'https://generativelanguage.googleapis.com/v1beta/interactions';
   const resp = UrlFetchApp.fetch(url, {
     method: 'post',
     contentType: 'application/json',
+    headers: { 'x-goog-api-key': apiKey },
     payload: JSON.stringify({
       model: GEMINI_MODEL,
       input: body,
       system_instruction: system,
-      response_format: COMMAND_SCHEMA
+      response_format: { type: 'text', mime_type: 'application/json', schema: COMMAND_SCHEMA }
     }),
     muteHttpExceptions: true
   });

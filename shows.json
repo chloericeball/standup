@@ -935,5 +935,21 @@
     ],
     "video": null,
     "hosting": false
+  },
+  {
+    "number": 56,
+    "color": "coral",
+    "name": "Taipei Comedy Live",
+    "instagram": null,
+    "date": "2027-02-27",
+    "time": "9:00 PM",
+    "venueName": "Comedy Plus",
+    "venueUrl": "https://maps.app.goo.gl/WsczSCkdVnQA5LLd6?g_st=ic",
+    "ticketUrl": null,
+    "notes": [
+      "Headlining"
+    ],
+    "video": null,
+    "hosting": false
   }
 ]

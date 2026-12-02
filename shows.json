@@ -581,6 +581,7 @@
     "venueName": "Tokyo Comedy Bar",
     "venueUrl": "https://maps.app.goo.gl/uE9uCVPTA2mK3Egy9",
     "ticketUrl": null,
+    "festival": "Tokyo Comedy Festival",
     "notes": [
       "5 min"
     ],
@@ -597,6 +598,7 @@
     "venueName": "Tokyo Comedy Bar",
     "venueUrl": "https://maps.app.goo.gl/uE9uCVPTA2mK3Egy9",
     "ticketUrl": null,
+    "festival": "Tokyo Comedy Festival",
     "notes": [],
     "video": {
       "url": "https://youtu.be/pR0CxqMRzK8",
@@ -788,6 +790,7 @@
     "venueName": "底加書店",
     "venueUrl": null,
     "ticketUrl": "https://comedyclub.kktix.cc/events/ntucomedy1201?fbclid=PAZXh0bgNhZW0DMTAwAHBkb2YCc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnaUgiytPNO0Tjr0PJAL7BEMVpGwRBCv_w91WF97jPxUtpcjdLkQRU8z7B7fg_aem_rBFwnbxc_RTeBtcjPuJwWQ",
+    "festival": "Taipei Comedy Festival",
     "notes": [
       "當評審"
     ],
@@ -804,6 +807,7 @@
     "venueName": "月半窩 (臺北市中山區銅山街一號)",
     "venueUrl": "https://maps.app.goo.gl/WxxgVaYHt9p9g7LU8",
     "ticketUrl": "https://kktix.com/events/zenjiro1202/registrations/new",
+    "festival": "Taipei Comedy Festival",
     "notes": [
       "Opening for Zenjiro"
     ],

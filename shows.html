@@ -430,6 +430,11 @@
             flex-shrink: 0;
         }
 
+        .show-pill--festival {
+            color: #3332FF;
+            border-color: rgba(51, 50, 255, 0.5);
+        }
+
         .show-meta {
             font-size: 0.82rem;
             font-weight: 300;
@@ -785,7 +790,8 @@ function formatShowDate(iso) {
 
 function buildShowRowHtml(show) {
     const hostingHtml = show.hosting ? ' <span class="show-pill">Hosting</span>' : '';
-    const nameHtml = escapeHtml(show.name) + hostingHtml + (show.instagram
+    const festivalHtml = show.festival ? ' <span class="show-pill show-pill--festival">' + escapeHtml(show.festival) + '</span>' : '';
+    const nameHtml = escapeHtml(show.name) + hostingHtml + festivalHtml + (show.instagram
         ? ' <a href="' + escapeAttr(show.instagram.url) + '" target="_blank" rel="noopener" aria-label="' + escapeAttr(show.instagram.label) + '">' + IG_SVG + '</a>'
         : '');
     const metaBits = [escapeHtml(formatShowDate(show.date))];
@@ -851,6 +857,7 @@ function showCategories(show) {
     const isFunnyWomen = /funny women/i.test(show.name);
     if (isFunnyWomen) cats.push('funny-women');
     if (show.hosting) cats.push('hosting');
+    if (show.festival) cats.push('festival');
     if (!isFunnyWomen && !show.hosting) cats.push('others');
     showLanguages(show).forEach(function(l) { cats.push(l); });
     cats.push(ELSEWHERE_RE.test(show.name + ' ' + show.venueName) ? 'elsewhere' : 'taipei');
@@ -872,6 +879,7 @@ const FILTER_GROUPS = [
     { key: 'showtype', label: 'Show Type', options: [
         { key: 'funny-women', label: 'Funny Women' },
         { key: 'hosting', label: 'Hosting' },
+        { key: 'festival', label: 'Comedy Festival' },
         { key: 'others', label: 'Others' }
     ] }
 ];

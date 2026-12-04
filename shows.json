@@ -881,6 +881,20 @@
   {
     "number": 52,
     "color": "coral",
+    "name": "Craft Comedy",
+    "instagram": null,
+    "date": "2026-12-19",
+    "time": "9:30 PM",
+    "venueName": "Two Three Comedy",
+    "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
+    "ticketUrl": "https://www.accupass.com/event/2611250523417034929590?utm_source=web&utm_medium=search_result_Stand-up%20Comedy&utm_campaign=accu_e_&fbclid=PAT01DUAV912dleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp1pEyT8KOqgK7SsEq3xt7RlHL7g34InAvCjaR6xxhwWDyjsd90FSVzFu95CT_aem_9W9zl-UhYnwS3FWXJ8d_rg",
+    "notes": [],
+    "video": null,
+    "hosting": false
+  },
+  {
+    "number": 53,
+    "color": "gold",
     "name": "Tainan Comedy Live",
     "instagram": null,
     "date": "2027-01-15",
@@ -895,8 +909,8 @@
     "hosting": false
   },
   {
-    "number": 53,
-    "color": "gold",
+    "number": 54,
+    "color": "coral",
     "name": "Japanese Open Mic",
     "instagram": null,
     "date": "2027-01-23",
@@ -909,8 +923,8 @@
     "hosting": true
   },
   {
-    "number": 54,
-    "color": "coral",
+    "number": 55,
+    "color": "gold",
     "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
     "instagram": null,
     "date": "2027-02-13",
@@ -925,8 +939,8 @@
     "hosting": false
   },
   {
-    "number": 55,
-    "color": "gold",
+    "number": 56,
+    "color": "coral",
     "name": "Changhua Comedy Live",
     "instagram": null,
     "date": "2027-02-19",
@@ -941,8 +955,8 @@
     "hosting": false
   },
   {
-    "number": 56,
-    "color": "coral",
+    "number": 57,
+    "color": "gold",
     "name": "Taipei Comedy Live",
     "instagram": null,
     "date": "2027-02-27",

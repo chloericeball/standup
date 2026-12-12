@@ -363,6 +363,185 @@
             display: none;
         }
 
+        /* ── View Toggle ── */
+        .view-toggle {
+            display: inline-flex;
+            gap: 0.3rem;
+            margin-bottom: 1.5rem;
+            background: #161616;
+            border: 1px solid #2a2a2a;
+            border-radius: 999px;
+            padding: 0.25rem;
+        }
+
+        .view-btn {
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #999;
+            background: transparent;
+            border: none;
+            border-radius: 999px;
+            padding: 0.45rem 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .view-btn:hover { color: #ccc; }
+
+        .view-btn.active {
+            background: #3332FF;
+            color: #fff;
+        }
+
+        /* ── Calendar View ── */
+        .cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .cal-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .cal-nav {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid #3d3d3d;
+            background: #202020;
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .cal-nav:hover { border-color: #3332FF; }
+
+        .cal-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .cal-cell {
+            position: relative;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            font-family: inherit;
+            font-size: 0.82rem;
+            color: #ccc;
+            background: #161616;
+            border: 1px solid #1f1f1f;
+            border-radius: 10px;
+            cursor: default;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .cal-cell.pad {
+            background: transparent;
+            border-color: transparent;
+        }
+
+        .cal-cell.has-show {
+            cursor: pointer;
+            background: #1c1c1c;
+            border-color: #333;
+        }
+
+        .cal-cell.has-show:hover {
+            border-color: #3332FF;
+        }
+
+        .cal-cell.today {
+            border-color: #3332FF;
+        }
+
+        .cal-cell.past:not(.selected) {
+            color: #555;
+        }
+
+        .cal-cell.selected {
+            background: #3332FF;
+            border-color: #3332FF;
+            color: #fff;
+        }
+
+        .cal-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .cal-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .cal-dot.gold { background: #FAB600; }
+        .cal-dot.coral { background: #F0482A; }
+        .cal-dot.blue { background: #3332FF; }
+
+        .cal-cell.selected .cal-dot {
+            background: #fff;
+        }
+
+        .cal-day-shows {
+            margin-top: 2.5rem;
+        }
+
+        .cal-day-shows .cal-empty {
+            color: #666;
+            font-size: 0.85rem;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        .cal-day-shows .show-row:first-of-type {
+            border-top: none;
+        }
+
+        @media (max-width: 480px) {
+            .cal-cell {
+                font-size: 0.72rem;
+                border-radius: 8px;
+                gap: 0.2rem;
+            }
+
+            .cal-nav {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+            }
+
+            .cal-title {
+                font-size: 0.95rem;
+            }
+        }
+
         /* ── Shows Divider ── */
         .shows-divider {
             font-size: 0.7rem;
@@ -659,11 +838,29 @@
         <div class="section-label reveal">I look better in person</div>
         <h2 class="section-heading reveal">It's Show Time!</h2>
 
+        <div class="view-toggle" id="view-toggle" role="tablist">
+            <button type="button" class="view-btn active" data-view="list">List</button>
+            <button type="button" class="view-btn" data-view="calendar">Calendar</button>
+        </div>
+
         <div class="show-filters" id="show-filters"></div>
 
         <div id="list-view">
         <div class="shows-divider">Upcoming</div>
         <div class="shows-divider">Past</div>
+        </div>
+
+        <div id="calendar-view" hidden>
+            <div class="cal-header">
+                <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">&lsaquo;</button>
+                <div class="cal-title" id="cal-title"></div>
+                <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">&rsaquo;</button>
+            </div>
+            <div class="cal-weekdays">
+                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-day-shows" id="cal-day-shows"></div>
         </div>
 
     </div>
@@ -722,6 +919,39 @@ const observer = new IntersectionObserver(function(entries) {
 
 document.querySelectorAll('.reveal').forEach(function(el) {
     observer.observe(el);
+});
+
+// ── View Toggle (List / Calendar) ──
+let allShows = [];
+let calDate = new Date();
+calDate.setDate(1);
+let selectedDateStr = null;
+
+document.getElementById('view-toggle').addEventListener('click', function(e) {
+    const btn = e.target.closest('.view-btn');
+    if (!btn) return;
+    document.querySelectorAll('.view-btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+    const isCalendar = btn.dataset.view === 'calendar';
+    document.getElementById('list-view').hidden = isCalendar;
+    document.getElementById('calendar-view').hidden = !isCalendar;
+    if (isCalendar) renderCalendar();
+});
+
+document.getElementById('cal-prev').addEventListener('click', function() {
+    calDate.setMonth(calDate.getMonth() - 1);
+    renderCalendar();
+});
+
+document.getElementById('cal-next').addEventListener('click', function() {
+    calDate.setMonth(calDate.getMonth() + 1);
+    renderCalendar();
+});
+
+document.getElementById('cal-grid').addEventListener('click', function(e) {
+    const cell = e.target.closest('.cal-cell[data-date]');
+    if (!cell || cell.disabled) return;
+    selectedDateStr = cell.dataset.date;
+    renderCalendar();
 });
 
 function sortShowsByDate() {
@@ -1058,6 +1288,88 @@ function applyFilters() {
     document.getElementById('filter-summary').textContent = total === 0
         ? 'No shows match these filters.'
         : done + ' done' + (upcoming ? ' · ' + upcoming + ' upcoming' : '');
+
+    if (allShows.length) renderCalendar();
+}
+
+// ── Calendar View ──
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'];
+
+function toDateKey(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+// Same active-filters test the list rows use (showCategories + videoOnly),
+// just run directly against a show object instead of a row's data-cats
+// attribute, since the calendar has no DOM rows of its own to read from.
+function matchesFilters(show) {
+    const cats = showCategories(show).split(' ');
+    return Array.from(filterState.cats).every(function(c) { return cats.indexOf(c) !== -1; }) &&
+           (!filterState.videoOnly || !!show.video);
+}
+
+function renderDayShows(dateKey, showsOnDay) {
+    const panel = document.getElementById('cal-day-shows');
+    if (!dateKey) {
+        panel.innerHTML = '<p class="cal-empty">Select a highlighted date to see shows.</p>';
+        return;
+    }
+    if (!showsOnDay.length) {
+        panel.innerHTML = '<p class="cal-empty">No shows match these filters on this date.</p>';
+        return;
+    }
+    panel.innerHTML = showsOnDay
+        .sort(function(a, b) { return a.number - b.number; })
+        .map(buildShowRowHtml)
+        .join('\n');
+}
+
+function renderCalendar() {
+    const grid = document.getElementById('cal-grid');
+    const year = calDate.getFullYear();
+    const month = calDate.getMonth();
+    document.getElementById('cal-title').textContent = MONTH_NAMES[month] + ' ' + year;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayKey = toDateKey(today);
+
+    const byDate = {};
+    allShows.filter(matchesFilters).forEach(function(show) {
+        if (!show.date) return;
+        (byDate[show.date] = byDate[show.date] || []).push(show);
+    });
+
+    const startOffset = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    let html = '';
+    for (let i = 0; i < startOffset; i++) {
+        html += '<div class="cal-cell pad"></div>';
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dateObj = new Date(year, month, day);
+        const dateKey = toDateKey(dateObj);
+        const showsOnDay = byDate[dateKey] || [];
+        const classes = ['cal-cell'];
+        if (showsOnDay.length) classes.push('has-show');
+        if (dateKey === todayKey) classes.push('today');
+        if (dateObj < today) classes.push('past');
+        if (dateKey === selectedDateStr) classes.push('selected');
+        const dots = showsOnDay.slice(0, 4)
+            .map(function(s) { return '<span class="cal-dot ' + s.color + '"></span>'; })
+            .join('');
+        html += '<button type="button" class="' + classes.join(' ') + '" data-date="' + dateKey + '"' +
+            (showsOnDay.length ? '' : ' disabled') + '>' +
+            '<span>' + day + '</span>' +
+            (dots ? '<span class="cal-dots">' + dots + '</span>' : '') +
+            '</button>';
+    }
+    grid.innerHTML = html;
+
+    const dayShows = selectedDateStr ? (byDate[selectedDateStr] || []) : [];
+    renderDayShows(selectedDateStr, dayShows);
 }
 
 async function loadShows() {
@@ -1066,6 +1378,7 @@ async function loadShows() {
     try {
         const res = await fetch('shows.json', { cache: 'no-store' });
         const shows = await res.json();
+        allShows = shows;
         const html = shows.map(buildShowRowHtml).join('\n');
         upcomingDivider.insertAdjacentHTML('afterend', html);
     } catch (err) {
@@ -1076,6 +1389,7 @@ async function loadShows() {
     });
     sortShowsByDate();
     buildFilters();
+    renderCalendar();
 }
 
 loadShows();

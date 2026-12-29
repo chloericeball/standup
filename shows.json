@@ -202,7 +202,8 @@
       "url": "https://youtu.be/p3Ta4eVb9EM",
       "id": "p3Ta4eVb9EM"
     },
-    "hosting": false
+    "hosting": false,
+    "headlining": true
   },
   {
     "number": 12,
@@ -966,11 +967,10 @@
     "venueName": "Comedy Plus",
     "venueUrl": "https://maps.app.goo.gl/WsczSCkdVnQA5LLd6?g_st=ic",
     "ticketUrl": null,
-    "notes": [
-      "Headlining"
-    ],
+    "notes": [],
     "video": null,
-    "hosting": false
+    "hosting": false,
+    "headlining": true
   },
   {
     "number": 58,

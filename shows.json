@@ -1,7 +1,6 @@
 [
   {
     "number": 1,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -20,7 +19,6 @@
   },
   {
     "number": 2,
-    "color": "coral",
     "name": "Kraft Comedy",
     "instagram": null,
     "date": "2025-06-28",
@@ -36,7 +34,6 @@
   },
   {
     "number": 3,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -58,7 +55,6 @@
   },
   {
     "number": 4,
-    "color": "coral",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -80,7 +76,6 @@
   },
   {
     "number": 5,
-    "color": "gold",
     "name": "Taipei Comedy Live",
     "instagram": null,
     "date": "2025-11-01",
@@ -96,7 +91,6 @@
   },
   {
     "number": 6,
-    "color": "coral",
     "name": "Bye Bye Jamie",
     "instagram": null,
     "date": "2025-11-14",
@@ -112,7 +106,6 @@
   },
   {
     "number": 7,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -134,7 +127,6 @@
   },
   {
     "number": 8,
-    "color": "coral",
     "name": "Taipei Comedy Live",
     "instagram": null,
     "date": "2025-12-27",
@@ -148,7 +140,6 @@
   },
   {
     "number": 9,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -170,7 +161,6 @@
   },
   {
     "number": 10,
-    "color": "coral",
     "name": "The Cut",
     "instagram": null,
     "date": "2026-01-30",
@@ -184,7 +174,6 @@
   },
   {
     "number": 11,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -207,7 +196,6 @@
   },
   {
     "number": 12,
-    "color": "coral",
     "name": "Last Train Comedy",
     "instagram": null,
     "date": "2026-03-28",
@@ -223,7 +211,6 @@
   },
   {
     "number": 13,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -242,7 +229,6 @@
   },
   {
     "number": 14,
-    "color": "coral",
     "name": "Sam See: Rough Rider!",
     "instagram": null,
     "date": "2026-04-17",
@@ -258,7 +244,6 @@
   },
   {
     "number": 15,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -281,7 +266,6 @@
   },
   {
     "number": 16,
-    "color": "coral",
     "name": "Craft Comedy",
     "instagram": null,
     "date": "2026-05-16",
@@ -297,7 +281,6 @@
   },
   {
     "number": 17,
-    "color": "gold",
     "name": "Hsinchu Comedy Live",
     "instagram": {
       "url": "https://www.instagram.com/thewind_city/",
@@ -317,7 +300,6 @@
   },
   {
     "number": 18,
-    "color": "coral",
     "name": "Taipei Comedy Live",
     "instagram": null,
     "date": "2026-05-30",
@@ -333,7 +315,6 @@
   },
   {
     "number": 19,
-    "color": "gold",
     "name": "MADE IN TAIWAN by Vincent Tsao – Kaohsiung",
     "instagram": null,
     "date": "2026-06-05",
@@ -349,7 +330,6 @@
   },
   {
     "number": 20,
-    "color": "coral",
     "name": "MADE IN TAIWAN by Vincent Tsao – Taichung",
     "instagram": null,
     "date": "2026-06-06",
@@ -365,7 +345,6 @@
   },
   {
     "number": 21,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -388,7 +367,6 @@
   },
   {
     "number": 22,
-    "color": "coral",
     "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
     "instagram": null,
     "date": "2026-06-13",
@@ -404,7 +382,6 @@
   },
   {
     "number": 23,
-    "color": "gold",
     "name": "Maya Rubin and Casey Li Brander - The Pap Schmear Special",
     "instagram": null,
     "date": "2026-06-20",
@@ -423,7 +400,6 @@
   },
   {
     "number": 24,
-    "color": "coral",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -442,7 +418,6 @@
   },
   {
     "number": 25,
-    "color": "gold",
     "name": "Comedians Against Humanity - Comedy Show for Horrible People",
     "instagram": null,
     "date": "2026-07-25",
@@ -459,7 +434,6 @@
   },
   {
     "number": 26,
-    "color": "coral",
     "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
     "instagram": null,
     "date": "2026-07-31",
@@ -475,7 +449,6 @@
   },
   {
     "number": 27,
-    "color": "gold",
     "name": "MADE IN TAIWAN by Vincent Tsao – Tainan",
     "instagram": null,
     "date": "2026-08-07",
@@ -491,7 +464,6 @@
   },
   {
     "number": 28,
-    "color": "coral",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -511,7 +483,6 @@
   },
   {
     "number": 29,
-    "color": "gold",
     "name": "日本語スタンダップコメディ Open Mic",
     "instagram": null,
     "date": "2026-09-05",
@@ -527,7 +498,6 @@
   },
   {
     "number": 30,
-    "color": "coral",
     "name": "日本語スタンダップコメディ Open Mic",
     "instagram": null,
     "date": "2026-09-08",
@@ -546,7 +516,6 @@
   },
   {
     "number": 31,
-    "color": "gold",
     "name": "Craft Comedy",
     "instagram": null,
     "date": "2026-09-12",
@@ -560,7 +529,6 @@
   },
   {
     "number": 32,
-    "color": "coral",
     "name": "日本語OPEN MIC in 代々木 第3回",
     "instagram": null,
     "date": "2026-09-18",
@@ -574,7 +542,6 @@
   },
   {
     "number": 33,
-    "color": "gold",
     "name": "Last Train Comedy",
     "instagram": null,
     "date": "2026-09-18",
@@ -591,7 +558,6 @@
   },
   {
     "number": 34,
-    "color": "coral",
     "name": "Roast Battle",
     "instagram": null,
     "date": "2026-09-19",
@@ -609,7 +575,6 @@
   },
   {
     "number": 35,
-    "color": "gold",
     "name": "Taipei Comedy Live",
     "instagram": null,
     "date": "2026-09-26",
@@ -625,7 +590,6 @@
   },
   {
     "number": 36,
-    "color": "coral",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -645,7 +609,6 @@
   },
   {
     "number": 37,
-    "color": "gold",
     "name": "National Taiwan University Comedy Club - Guest Lecture",
     "instagram": null,
     "date": "2026-10-06",
@@ -659,7 +622,6 @@
   },
   {
     "number": 38,
-    "color": "coral",
     "name": "Zach’s goodbye show",
     "instagram": null,
     "date": "2026-10-10",
@@ -673,7 +635,6 @@
   },
   {
     "number": 39,
-    "color": "gold",
     "name": "Craft Comedy",
     "instagram": null,
     "date": "2026-10-16",
@@ -687,7 +648,6 @@
   },
   {
     "number": 40,
-    "color": "coral",
     "name": "日本語スタンダップコメディ Open Mic",
     "instagram": null,
     "date": "2026-10-19",
@@ -703,7 +663,6 @@
   },
   {
     "number": 41,
-    "color": "gold",
     "name": "Funny Women Taipei",
     "instagram": {
       "url": "https://www.instagram.com/funnywomentaipei/",
@@ -720,7 +679,6 @@
   },
   {
     "number": 42,
-    "color": "coral",
     "name": "Taichung Comedy Live",
     "instagram": null,
     "date": "2026-11-07",
@@ -736,7 +694,6 @@
   },
   {
     "number": 43,
-    "color": "gold",
     "name": "日本語OPEN MIC in 代々木 第9回",
     "instagram": null,
     "date": "2026-11-13",
@@ -750,7 +707,6 @@
   },
   {
     "number": 44,
-    "color": "coral",
     "name": "TGIF English Rakugo",
     "instagram": null,
     "date": "2026-11-13",
@@ -767,7 +723,6 @@
   },
   {
     "number": 45,
-    "color": "gold",
     "name": "中文+日本語 Stand-up Comedy Open Mic",
     "instagram": null,
     "date": "2026-11-16",
@@ -783,7 +738,6 @@
   },
   {
     "number": 46,
-    "color": "coral",
     "name": "台大盃喜劇比賽",
     "instagram": null,
     "date": "2026-12-01",
@@ -800,7 +754,6 @@
   },
   {
     "number": 47,
-    "color": "gold",
     "name": "Zenjiro スタンダップコメディショー",
     "instagram": null,
     "date": "2026-12-02",
@@ -817,7 +770,6 @@
   },
   {
     "number": 48,
-    "color": "coral",
     "name": "中文+日本語 Stand-up Comedy Open Mic",
     "instagram": null,
     "date": "2026-12-07",
@@ -833,7 +785,6 @@
   },
   {
     "number": 49,
-    "color": "gold",
     "name": "Funny Fridays",
     "instagram": null,
     "date": "2026-12-11",
@@ -849,7 +800,6 @@
   },
   {
     "number": 50,
-    "color": "coral",
     "name": "Roast of Ellery",
     "instagram": null,
     "date": "2026-12-12",
@@ -865,7 +815,6 @@
   },
   {
     "number": 51,
-    "color": "gold",
     "name": "中文+English Stand-up Comedy Open Mic",
     "instagram": null,
     "date": "2026-12-14",
@@ -881,7 +830,6 @@
   },
   {
     "number": 52,
-    "color": "coral",
     "name": "Funny Fridays",
     "instagram": null,
     "date": "2026-12-18",
@@ -897,7 +845,6 @@
   },
   {
     "number": 53,
-    "color": "coral",
     "name": "Craft Comedy",
     "instagram": null,
     "date": "2026-12-19",
@@ -913,7 +860,6 @@
   },
   {
     "number": 54,
-    "color": "gold",
     "name": "Craft Comedy",
     "instagram": null,
     "date": "2027-01-09",
@@ -929,7 +875,6 @@
   },
   {
     "number": 55,
-    "color": "gold",
     "name": "Tainan Comedy Live",
     "instagram": null,
     "date": "2027-01-15",
@@ -945,7 +890,6 @@
   },
   {
     "number": 56,
-    "color": "coral",
     "name": "Jon Allen",
     "instagram": null,
     "date": "2027-01-22",
@@ -961,7 +905,6 @@
   },
   {
     "number": 57,
-    "color": "coral",
     "name": "Japanese Open Mic",
     "instagram": null,
     "date": "2027-01-23",
@@ -975,7 +918,6 @@
   },
   {
     "number": 58,
-    "color": "gold",
     "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
     "instagram": null,
     "date": "2027-02-13",
@@ -991,7 +933,6 @@
   },
   {
     "number": 59,
-    "color": "coral",
     "name": "Changhua Comedy Live",
     "instagram": null,
     "date": "2027-02-19",
@@ -1007,7 +948,6 @@
   },
   {
     "number": 60,
-    "color": "gold",
     "name": "Taipei Comedy Live",
     "instagram": null,
     "date": "2027-02-27",

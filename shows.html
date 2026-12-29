@@ -793,7 +793,8 @@ function formatShowDate(iso) {
     return months[mo - 1] + ' ' + d + ', ' + y;
 }
 
-function buildShowRowHtml(show) {
+function buildShowRowHtml(show, index) {
+    const color = index % 2 === 0 ? 'gold' : 'coral';
     const hostingHtml = show.hosting ? ' <span class="show-pill">Hosting</span>' : '';
     const headliningHtml = show.headlining ? ' <span class="show-pill show-pill--headlining">Headlining</span>' : '';
     const festivalHtml = show.festival ? ' <span class="show-pill show-pill--festival">' + escapeHtml(show.festival) + '</span>' : '';
@@ -822,7 +823,7 @@ function buildShowRowHtml(show) {
 
     return '        <div class="show-row" data-cats="' + showCategories(show) + '" data-video="' + (show.video ? '1' : '0') + '">\n' +
         '            <div class="show-main">\n' +
-        '                <span class="show-num num-' + show.color + '">#' + show.number + '</span>\n' +
+        '                <span class="show-num num-' + color + '">#' + show.number + '</span>\n' +
         '                <div class="show-info">\n' +
         '                    <div class="show-name">' + nameHtml + '</div>\n' +
         '                    <div class="show-meta">' + metaHtml + '</div>' + ticketHtml + notesHtml + '\n' +
@@ -1074,7 +1075,7 @@ async function loadShows() {
     try {
         const res = await fetch('shows.json', { cache: 'no-store' });
         const shows = await res.json();
-        const html = shows.map(buildShowRowHtml).join('\n');
+        const html = shows.map(function(show, i) { return buildShowRowHtml(show, i); }).join('\n');
         upcomingDivider.insertAdjacentHTML('afterend', html);
     } catch (err) {
         console.error('Failed to load shows.json', err);

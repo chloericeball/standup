@@ -882,99 +882,6 @@
   {
     "number": 52,
     "color": "coral",
-    "name": "Craft Comedy",
-    "instagram": null,
-    "date": "2026-12-19",
-    "time": "9:30 PM",
-    "venueName": "Two Three Comedy",
-    "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
-    "ticketUrl": "https://www.accupass.com/event/2611250523417034929590?utm_source=web&utm_medium=search_result_Stand-up%20Comedy&utm_campaign=accu_e_&fbclid=PAT01DUAV912dleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp1pEyT8KOqgK7SsEq3xt7RlHL7g34InAvCjaR6xxhwWDyjsd90FSVzFu95CT_aem_9W9zl-UhYnwS3FWXJ8d_rg",
-    "notes": [
-      "8 min"
-    ],
-    "video": null,
-    "hosting": false
-  },
-  {
-    "number": 53,
-    "color": "gold",
-    "name": "Tainan Comedy Live",
-    "instagram": null,
-    "date": "2027-01-15",
-    "time": "9:00 PM",
-    "venueName": "台南傳奇酒吧 Legends Tainan",
-    "venueUrl": "https://maps.app.goo.gl/SA1XQyRWaKUg5Ndh6",
-    "ticketUrl": null,
-    "notes": [
-      "20 min"
-    ],
-    "video": null,
-    "hosting": false
-  },
-  {
-    "number": 54,
-    "color": "coral",
-    "name": "Japanese Open Mic",
-    "instagram": null,
-    "date": "2027-01-23",
-    "time": null,
-    "venueName": "Faker’s Comedy Club",
-    "venueUrl": "https://maps.app.goo.gl/Y8QpuDhnqZY6uKQF7?g_st=ic",
-    "ticketUrl": null,
-    "notes": [],
-    "video": null,
-    "hosting": true
-  },
-  {
-    "number": 55,
-    "color": "gold",
-    "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
-    "instagram": null,
-    "date": "2027-02-13",
-    "time": null,
-    "venueName": "TBD",
-    "venueUrl": null,
-    "ticketUrl": null,
-    "notes": [
-      "Opening for Vincent"
-    ],
-    "video": null,
-    "hosting": false
-  },
-  {
-    "number": 56,
-    "color": "coral",
-    "name": "Changhua Comedy Live",
-    "instagram": null,
-    "date": "2027-02-19",
-    "time": "9:00 PM",
-    "venueName": "賽博洋行(Cyber bar)",
-    "venueUrl": "https://maps.app.goo.gl/rbecPer8JiuXzfr97",
-    "ticketUrl": null,
-    "notes": [
-      "20 min"
-    ],
-    "video": null,
-    "hosting": false
-  },
-  {
-    "number": 57,
-    "color": "gold",
-    "name": "Taipei Comedy Live",
-    "instagram": null,
-    "date": "2027-02-27",
-    "time": "9:00 PM",
-    "venueName": "Comedy Plus",
-    "venueUrl": "https://maps.app.goo.gl/WsczSCkdVnQA5LLd6?g_st=ic",
-    "ticketUrl": null,
-    "notes": [],
-    "video": null,
-    "hosting": false,
-    "headlining": true
-  },
-  {
-    "number": 58,
-    "color": "coral",
     "name": "Funny Fridays",
     "instagram": null,
     "date": "2026-12-18",
@@ -989,7 +896,23 @@
     "hosting": false
   },
   {
-    "number": 59,
+    "number": 53,
+    "color": "coral",
+    "name": "Craft Comedy",
+    "instagram": null,
+    "date": "2026-12-19",
+    "time": "9:30 PM",
+    "venueName": "Two Three Comedy",
+    "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
+    "ticketUrl": "https://www.accupass.com/event/2611250523417034929590?utm_source=web&utm_medium=search_result_Stand-up%20Comedy&utm_campaign=accu_e_&fbclid=PAT01DUAV912dleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp1pEyT8KOqgK7SsEq3xt7RlHL7g34InAvCjaR6xxhwWDyjsd90FSVzFu95CT_aem_9W9zl-UhYnwS3FWXJ8d_rg",
+    "notes": [
+      "8 min"
+    ],
+    "video": null,
+    "hosting": false
+  },
+  {
+    "number": 54,
     "color": "gold",
     "name": "Craft Comedy",
     "instagram": null,
@@ -1005,7 +928,23 @@
     "hosting": false
   },
   {
-    "number": 60,
+    "number": 55,
+    "color": "gold",
+    "name": "Tainan Comedy Live",
+    "instagram": null,
+    "date": "2027-01-15",
+    "time": "9:00 PM",
+    "venueName": "台南傳奇酒吧 Legends Tainan",
+    "venueUrl": "https://maps.app.goo.gl/SA1XQyRWaKUg5Ndh6",
+    "ticketUrl": null,
+    "notes": [
+      "20 min"
+    ],
+    "video": null,
+    "hosting": false
+  },
+  {
+    "number": 56,
     "color": "coral",
     "name": "Jon Allen",
     "instagram": null,
@@ -1019,5 +958,66 @@
     ],
     "video": null,
     "hosting": false
+  },
+  {
+    "number": 57,
+    "color": "coral",
+    "name": "Japanese Open Mic",
+    "instagram": null,
+    "date": "2027-01-23",
+    "time": null,
+    "venueName": "Faker’s Comedy Club",
+    "venueUrl": "https://maps.app.goo.gl/Y8QpuDhnqZY6uKQF7?g_st=ic",
+    "ticketUrl": null,
+    "notes": [],
+    "video": null,
+    "hosting": true
+  },
+  {
+    "number": 58,
+    "color": "gold",
+    "name": "MADE IN TAIWAN by Vincent Tsao – Taipei",
+    "instagram": null,
+    "date": "2027-02-13",
+    "time": null,
+    "venueName": "TBD",
+    "venueUrl": null,
+    "ticketUrl": null,
+    "notes": [
+      "Opening for Vincent"
+    ],
+    "video": null,
+    "hosting": false
+  },
+  {
+    "number": 59,
+    "color": "coral",
+    "name": "Changhua Comedy Live",
+    "instagram": null,
+    "date": "2027-02-19",
+    "time": "9:00 PM",
+    "venueName": "賽博洋行(Cyber bar)",
+    "venueUrl": "https://maps.app.goo.gl/rbecPer8JiuXzfr97",
+    "ticketUrl": null,
+    "notes": [
+      "20 min"
+    ],
+    "video": null,
+    "hosting": false
+  },
+  {
+    "number": 60,
+    "color": "gold",
+    "name": "Taipei Comedy Live",
+    "instagram": null,
+    "date": "2027-02-27",
+    "time": "9:00 PM",
+    "venueName": "Comedy Plus",
+    "venueUrl": "https://maps.app.goo.gl/WsczSCkdVnQA5LLd6?g_st=ic",
+    "ticketUrl": null,
+    "notes": [],
+    "video": null,
+    "hosting": false,
+    "headlining": true
   }
 ]

@@ -858,7 +858,7 @@ function showLanguages(show) {
 
 // A show can belong to several filters at once (e.g. Funny Women shows are
 // also Taipei shows, or a show can be both Hosting and Chinese). "Others" is
-// just "neither Funny Women nor Hosting" — the plain-show-type bucket.
+// the plain-show-type bucket: a show with none of the other Show Type tags.
 function showCategories(show) {
     const cats = [];
     const isFunnyWomen = /funny women/i.test(show.name);
@@ -866,7 +866,7 @@ function showCategories(show) {
     if (show.hosting) cats.push('hosting');
     if (show.headlining) cats.push('headlining');
     if (show.festival) cats.push('festival');
-    if (!isFunnyWomen && !show.hosting) cats.push('others');
+    if (!isFunnyWomen && !show.hosting && !show.headlining && !show.festival) cats.push('others');
     showLanguages(show).forEach(function(l) { cats.push(l); });
     cats.push(ELSEWHERE_RE.test(show.name + ' ' + show.venueName) ? 'elsewhere' : 'taipei');
     return cats.join(' ');

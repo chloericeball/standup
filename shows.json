@@ -987,5 +987,37 @@
     ],
     "video": null,
     "hosting": false
+  },
+  {
+    "number": 59,
+    "color": "gold",
+    "name": "Craft Comedy",
+    "instagram": null,
+    "date": "2027-01-09",
+    "time": "9:30 PM",
+    "venueName": "Two Three Comedy",
+    "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
+    "ticketUrl": "https://www.accupass.com/event/2612261243371837237300?utm_source=web&utm_medium=search_result_Stand-up%20Comedy&utm_campaign=accu_e_",
+    "notes": [
+      "8 min"
+    ],
+    "video": null,
+    "hosting": false
+  },
+  {
+    "number": 60,
+    "color": "coral",
+    "name": "Jon Allen",
+    "instagram": null,
+    "date": "2027-01-22",
+    "time": null,
+    "venueName": "Two Three Comedy",
+    "venueUrl": "https://maps.app.goo.gl/hb7J3ZCVBSWkZcQb7?g_st=ic",
+    "ticketUrl": null,
+    "notes": [
+      "Opening for Jon Allen"
+    ],
+    "video": null,
+    "hosting": false
   }
 ]
